@@ -847,8 +847,8 @@ async function waSync(){if(WAB||!DB||document.hidden||ME()!=="1")return;WAB=1;tr
  const r=await WAM.callTool("Pluggzy","get_messages",{account:WAA,chat_id:WAC,limit:30,images:false,fresh:true},{cache:false});
  const it=((r&&r.payload&&r.payload.items)||[]).filter(m=>m&&m.at&&m.at>last);if(!it.length)return;
  const nm=S.n1,ids=new Set(S.exp.map(e=>String(e.id)));let n=0,top=last;
- for(const m of it){if(m.at>top)top=m.at;if(m.from!=="me"||m.deleted||!m.message_id)continue;const p=waParse(m.text);if(!p)continue;const id="wa_"+String(m.message_id).replace(/[^\w-]/g,"");if(ids.has(id))continue;
-  const ex=await DB.doc("exp/"+id).get();if(ex.exists)continue;const e={id,who:nm,by:nm,amt:p.a,cat:waCat(p.c),date:waDay(m.at),note:p.c,src:"wa",key:String(m.message_id),at:TD};await DB.doc("exp/"+id).set(e);n++}
+ for(const m of it){if(m.at>top)top=m.at;if(m.from!=="me"||m.deleted||!m.message_id)continue;const p=waParse(m.text);if(!p)continue;const id="wa_"+String(m.message_id).replace(/[^\w-]/g,"");const near=/^wa_t\d+$/.test(id)?[-2,-1,0,1,2].map(d=>"wa_t"+(+id.slice(4)+d)):[id];if(near.some(x=>ids.has(x)))continue;
+  let dupe=false;for(const x of near){if((await DB.doc("exp/"+x).get()).exists){dupe=true;break}}if(dupe)continue;const e={id,who:nm,by:nm,amt:p.a,cat:waCat(p.c),date:waDay(m.at),note:p.c,src:"wa",key:String(m.message_id),at:TD};await DB.doc("exp/"+id).set(e);n++}
  const w2=await DB.doc("sync/wa").get();if(w2.exists&&(w2.data().last||"")<top)await DB.doc("sync/wa").update({last:top});
  if(n)toast(n===1?"נוספה הוצאה מוואטסאפ":"נוספו "+n+" הוצאות מוואטסאפ")
 }catch(e){const c=e&&e.code;if(["server_not_connected","not_in_manifest","blocked_by_policy","not_granted","capability_disabled","capability_removed","held_export","needs_reauth","selection_required","approval_required"].includes(c))WAB=2}finally{if(WAB===1)WAB=0}}
