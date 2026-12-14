@@ -870,7 +870,7 @@ const waCat=w=>{if(CATS.includes(w))return w;for(const k in WAX)if(WAX[k].some(x
 function waParse(t){t=String(t||"").trim().replace(/\s+/g," ");const N="(\\d{1,3}(?:,\\d{3})+(?:\\.\\d+)?|\\d+(?:\\.\\d+)?)",D="\\s*[-–—]\\s*";let m=t.match(new RegExp("^([^\\d]+?)"+D+"₪?\\s*"+N+"\\s*(?:₪|ש\"ח|שח)?$")),c,a;if(m){c=m[1];a=m[2]}else{m=t.match(new RegExp("^₪?\\s*"+N+"\\s*₪?"+D+"([^\\d]+)$"));if(!m)return null;a=m[1];c=m[2]}c=c.trim();if(/(^|\s)[בלמהוכש]$|בשעה$|^ב$/.test(c))return null;a=+a.replace(/,/g,"");return c&&a>0&&a<1e6?{c,a}:null}
 const waDay=x=>{try{return new Intl.DateTimeFormat("en-CA",{timeZone:"Asia/Jerusalem"}).format(new Date(x))}catch(e){return TD}};
 let WAM=null,WAB=0,WAT=0;
-async function waSync(){if(WAB||!DB||document.hidden||ME()!=="1")return;WAB=1;try{
+async function waSync(){if(WAB||!DB||document.hidden)return;WAB=1;try{
  if(!WAM){WAM=await claude.use("mcp");if(!WAM){WAB=2;return}const l=await WAM.listTools("Pluggzy").catch(()=>null),s=l&&l.servers&&l.servers[0];if(!s||!(s.tools||[]).some(t=>t.name==="get_messages")){WAB=2;return}}
  const ws=await DB.doc("sync/wa").get();if(!ws.exists)return;const last=ws.data().last||"";
  const r=await WAM.callTool("Pluggzy","get_messages",{account:WAA,chat_id:WAC,limit:30,images:false,fresh:true},{cache:false});
