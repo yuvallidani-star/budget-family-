@@ -331,13 +331,14 @@ select,input:not([type=checkbox]):not([type=radio]){height:46px}textarea{height:
   return Object.freeze({json:json,limits:function(){return Promise.resolve({images:{maxCount:5}})}})})}).catch(function(){return null});return smP}
  /* WhatsApp pull via Whapi (token in Firestore doc ai/wa {token}); mimics the Pluggzy get_messages shape the app expects.
     Message ids become "t<unix seconds>" so the hourly task and the site write the same doc (exp/wa_t<sec>). Throttled to save the free quota. */
- var mcpP=null,WA_GAP=10*60*1000;
+ var mcpP=null,WA_GAP=5*60*1000,WA_FG=45*1000,waFg=Date.now();
+ document.addEventListener("visibilitychange",function(){if(!document.hidden)waFg=Date.now()});
  function getMcp(){if(mcpP)return mcpP;mcpP=getDb().then(function(d){if(!d)return null;return d.doc("ai/wa").get().then(function(sn){var c=sn.exists?sn.data():null;if(!c||!c.token)return null;
   return Object.freeze({listTools:function(){return Promise.resolve({servers:[{tools:[{name:"get_messages"}]}]})},
    callTool:async function(srv,tool,args){var now=Date.now(),lt=0;try{lt=+localStorage.getItem("budwa")||0}catch(e){}
-    if(now-lt<WA_GAP)return {payload:{items:[]}};try{localStorage.setItem("budwa",String(now))}catch(e){}
-    var r=await fetch("https://gate.whapi.cloud/messages/list/"+encodeURIComponent(args.chat_id)+"?count="+(args.limit||30),{headers:{Authorization:"Bearer "+c.token}});
-    if(!r.ok)throw{code:"api_"+r.status};var j=await r.json();
+    if(now-lt<(now-waFg<20000?WA_FG:WA_GAP))return {payload:{items:[]}};try{localStorage.setItem("budwa",String(now))}catch(e){}
+    var r;try{r=await fetch("https://gate.whapi.cloud/messages/list/"+encodeURIComponent(args.chat_id)+"?count="+(args.limit||30),{headers:{Authorization:"Bearer "+c.token}})}catch(e){try{localStorage.setItem("budwa",String(lt))}catch(_){}throw e}
+    if(!r.ok){try{localStorage.setItem("budwa",String(lt))}catch(_){}throw{code:"api_"+r.status}}var j=await r.json();
     return {payload:{items:(j.messages||[]).filter(function(m){return m.type==="text"&&m.text}).map(function(m){return {at:new Date(m.timestamp*1000).toISOString(),from:m.from_me?"me":(m.from||"other"),text:m.text.body,message_id:"t"+m.timestamp,deleted:false}})}}}})})}).catch(function(){return null});return mcpP}
  window.claude={use:function(n){return n==="db"?getDb():n==="sample"?getSample():n==="mcp"?getMcp():Promise.resolve(null)}};
  window.BUD_NOKEY=!key;
