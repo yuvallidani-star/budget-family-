@@ -200,6 +200,17 @@ select,input:not([type=checkbox]):not([type=radio]){height:46px}textarea{height:
 @media(max-width:860px){.holo{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.ringbox{grid-column:1/-1;order:-1;max-width:420px;width:100%;margin:0 auto 6px}.holo .hp{margin:0 0 0 0}.holo{gap:10px}.cn{display:none}}
 @media(max-width:760px){.kpis{grid-template-columns:repeat(2,minmax(0,1fr))}.two{grid-template-columns:minmax(0,1fr);gap:0}}
 @media(max-width:640px){.ringbox{max-width:290px}.holo .hp,.card{padding:14px}.kpis{gap:8px;margin-bottom:10px}.kpi{padding:10px 12px}.kpi .v{font-size:20px}.hide-s{display:none!important}.two.keep{grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:10px}.two.keep h2{font-size:15px}#tip{min-height:0;padding:10px}.holo{grid-template-columns:minmax(0,1fr)}.reg{flex-direction:column}.rail{position:static;flex-direction:row;width:100%;overflow-x:auto;padding-bottom:2px}.rail button{flex:1 0 82px;backdrop-filter:none;-webkit-backdrop-filter:none;background:rgba(11,44,94,.78)}table{font-size:13px}th,td{padding:6px 4px}}
+#t0 .kpis,#t0 #cc,#t0 .two.keep{display:none!important}
+.ovx{display:grid;grid-template-columns:minmax(0,1fr) 150px;gap:12px;margin-bottom:14px;align-items:stretch}
+.ovx>.card{margin:0}.ovt h2,.ovc h2{font-size:15px;margin:0 0 8px}
+.ovt table{width:100%;border-collapse:collapse;table-layout:fixed}.ovt td{padding:6px 2px;border-bottom:1px solid var(--line);vertical-align:middle}.ovt tr:last-child td{border-bottom:0}
+.ovt .c1{overflow:hidden}.ovt .nt{display:flex;align-items:center;gap:6px;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.ovt .nt span{overflow:hidden;text-overflow:ellipsis}
+.ovt .sb{font-size:11.5px;color:var(--mut);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;padding-inline-start:14px}.ovt .c2{width:74px;text-align:left;font-weight:700;white-space:nowrap;font-family:"Exo 2",Heebo,sans-serif}
+.ovt .dt8{width:8px;height:8px;border-radius:50%;flex:none;box-shadow:0 0 6px currentColor}
+.ovs{display:flex;flex-direction:column;gap:12px}.ovc{padding:12px!important;text-align:center;flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center}
+.ovc svg{width:100%;max-width:118px;display:block;margin:0 auto;overflow:visible}.ovc .cap{font-size:12.5px;line-height:1.35;margin-top:6px}.ovc .cap b{display:block;font-size:14px}
+.ovc .st{display:inline-block;margin-top:5px;padding:2px 8px;border-radius:99px;font-size:11.5px;font-weight:700}.ovc .st.ok{background:rgba(91,227,168,.2);color:#7ff0bf}.ovc .st.bad{background:var(--redbg);color:var(--red)}.ovc .st.mid{background:rgba(255,211,107,.18);color:var(--gold)}
+@media(max-width:640px){.ovx{grid-template-columns:minmax(0,1fr) 128px;gap:10px}.ovx>.card{padding:12px}.ovt td{padding:5px 1px}.ovt .c2{width:62px;font-size:13px}.ovc svg{max-width:100px}}
 </style></head><body><div id="ovl"></div><aside class="drw" id="drw" aria-label="תפריט"><div class="dh"><b>תפריט</b><button id="drx" aria-label="סגירת תפריט" data-i="close"></button></div><div id="drl"></div></aside><div id="bgf"></div><canvas id="bgc"></canvas><canvas id="cf"></canvas><div id="toast" role="status"></div><div id="lgn" hidden><div class="lgc"><div class="lgo"><svg viewBox="0 0 120 120" width="96" height="96" aria-hidden="true"><circle cx="60" cy="60" r="54" fill="none" stroke="#41d1ff" stroke-opacity=".35" stroke-dasharray="2 6"/><circle cx="60" cy="60" r="44" fill="none" stroke="url(#lgg)" stroke-width="7" stroke-linecap="round" stroke-dasharray="210 280" transform="rotate(-90 60 60)"/><defs><linearGradient id="lgg" x1="0" x2="1"><stop offset="0" stop-color="#fff"/><stop offset="1" stop-color="#41d1ff"/></linearGradient></defs><text x="60" y="68" text-anchor="middle" font-size="24" font-weight="700" fill="#fff" font-family="Exo 2,Heebo,sans-serif">₪</text></svg></div><h1>התקציב שלנו</h1><div class="lgq">מי נכנס?</div><div class="lgb" id="lgb"></div><div class="m" id="lgh">כל מה שתרשמו יירשם על שם מי שנכנס. אפשר להחליף בכל רגע מהכפתור למעלה.</div></div></div>
 <header class="top"><div class="tl"><button class="mbtn" id="menu" aria-label="פתיחת תפריט" data-i="menu"></button><div><h1>התקציב שלנו</h1><div class="mo" id="mon"></div></div></div>
 <div class="pills"><button type="button" class="pill pme" id="pme" aria-label="החלפת משתמש"></button><span class="pill" id="pst"></span><span class="pill" id="plv"></span><span class="pill" id="pbc"></span></div></header>
@@ -211,6 +222,7 @@ select,input:not([type=checkbox]):not([type=radio]){height:46px}textarea{height:
   <div class="ringbox" id="twr" title="לחיצה לטיפ פיננסי"><div id="cv" style="position:absolute;inset:0"></div></div>
   <div class="hp"><div class="lbl hide-s">שלב החיסכון</div><span class="stage" id="ttl"></span><div id="tip">לחצו על הטבעת לטיפ פיננסי</div><div class="m hide-s" id="hrn"></div></div>
  </div>
+ <div class="ovx"><div class="card ovt"><h2>10 ההוצאות האחרונות</h2><div id="ovl10"></div></div><div class="ovs"><div class="card ovc" id="ovp1"></div><div class="card ovc" id="ovp2"></div></div></div>
  <div class="kpis" id="kp"></div>
  <div class="card soft" id="cc"></div>
  <div class="two keep"><div class="card" id="lvc"></div><div class="card" id="wk"></div></div>
@@ -439,6 +451,19 @@ function toast(t,u){const e=$("toast");e.textContent=t;if(u){const b=document.cr
 function boom(){if(matchMedia("(prefers-reduced-motion:reduce)").matches)return;const cv=$("cf"),x=cv.getContext("2d");cv.width=innerWidth;cv.height=innerHeight;const C=["#41d1ff","#8fe8ff","#ffd36b","#ffffff"],P=[...Array(140)].map(()=>({x:Math.random()*cv.width,y:-20-Math.random()*300,v:2+Math.random()*4,w:(Math.random()-.5)*3,s:5+Math.random()*6,c:C[Math.floor(Math.random()*4)]}));
  let f=0;(function go(){x.clearRect(0,0,cv.width,cv.height);P.forEach(p=>{p.y+=p.v;p.x+=p.w;x.fillStyle=p.c;x.fillRect(p.x,p.y,p.s,p.s*.6)});if(++f<170)requestAnimationFrame(go);else x.clearRect(0,0,cv.width,cv.height)})()}
 const nameOpts=sel=>{const v=sel.value;sel.innerHTML=[S.n1,S.n2].map((n,i)=>`<option value="${i+1}">${esc(n)}</option>`).join("");sel.value=v||ME()};
+function ovRender(c,tot,dn){
+ const L=S.exp.filter(e=>e.date).slice().sort((a,b)=>b.date.localeCompare(a.date)||String(b.id).localeCompare(String(a.id))).slice(0,10);
+ $("ovl10").innerHTML=L.length?`<table><tbody>${L.map(e=>{const col=CCOL[e.cat]||"#9fb3c8",nt=String(e.note||"").trim()||e.cat;return `<tr><td class="c1"><div class="nt"><i class="dt8" style="background:${col};color:${col}"></i><span>${esc(nt)}</span></div><div class="sb">${esc(e.date.slice(8,10)+"/"+e.date.slice(5,7))} · ${esc(e.cat)}${e.who?" · "+esc(e.who):""}</div></td><td class="c2">${fmt(e.amt)} ₪</td></tr>`}).join("")}</tbody></table>`:'<div class="m">עוד לא נרשמו הוצאות</div>';
+ const o={};c.ex.forEach(e=>{o[e.cat]=(o[e.cat]||0)+(+e.amt||0)});const cs=Object.entries(o).filter(x=>x[1]>0).sort((a,b)=>b[1]-a[1]),ct=cs.reduce((a,x)=>a+x[1],0);
+ const R=40,C=2*Math.PI*R;
+ if(ct>0){let off=0;const sg=cs.map(([k,v],i)=>{const len=v/ct*C,g=cs.length>1?Math.min(1.5,len/3):0,x=`<circle cx="50" cy="50" r="${R}" fill="none" stroke="${CCOL[k]||"#9fb3c8"}" stroke-width="${i?12:16}" stroke-opacity="${i?.55:1}" stroke-dasharray="${Math.max(.4,len-g).toFixed(2)} ${C.toFixed(2)}" stroke-dashoffset="${(-off).toFixed(2)}" transform="rotate(-90 50 50)"/>`;off+=len;return x}).join("");const tp=Math.round(cs[0][1]/ct*100);
+  $("ovp1").innerHTML=`<h2>הכי הרבה החודש</h2><svg viewBox="0 0 100 100" role="img" aria-label="הקטגוריה המובילה החודש">${sg}<text x="50" y="56" text-anchor="middle" font-family="Exo 2, Heebo, sans-serif" font-size="19" font-weight="700" fill="#fff">${tp}%</text></svg><div class="cap"><b style="color:${CCOL[cs[0][0]]||"#fff"}">${esc(cs[0][0])}</b>${fmt(cs[0][1])} ₪</div>`}
+ else $("ovp1").innerHTML='<h2>הכי הרבה החודש</h2><div class="m">עוד אין הוצאות החודש</div>';
+ if(tot>0){const sp=c.spent/tot,base=c.fx+c.an,allow=Math.min(tot,base+Math.max(0,tot-base)*dn/dim),ap=allow/tot,diff=allow-c.spent,st=diff>=0?"ok":diff>=-tot*.05?"mid":"bad",col=st==="ok"?"#5be3a8":st==="mid"?"#ffd36b":"#ff8597";
+  const fl=Math.min(1,sp)*C,a=ap*2*Math.PI-Math.PI/2,x1=50+(R-10)*Math.cos(a),y1=50+(R-10)*Math.sin(a),x2=50+(R+10)*Math.cos(a),y2=50+(R+10)*Math.sin(a);
+  $("ovp2").innerHTML=`<h2>הוצאות מול הכנסות</h2><svg viewBox="0 0 100 100" role="img" aria-label="הוצאות מול הכנסות לפי הזמן בחודש"><circle cx="50" cy="50" r="${R}" fill="none" stroke="rgba(150,215,255,.18)" stroke-width="12"/><circle cx="50" cy="50" r="${R}" fill="none" stroke="${col}" stroke-width="12" stroke-linecap="round" stroke-dasharray="${Math.max(.4,fl).toFixed(2)} ${C.toFixed(2)}" transform="rotate(-90 50 50)" style="filter:drop-shadow(0 0 4px ${col})"/><line x1="${x1.toFixed(1)}" y1="${y1.toFixed(1)}" x2="${x2.toFixed(1)}" y2="${y2.toFixed(1)}" stroke="#fff" stroke-width="2.5" stroke-linecap="round"/><text x="50" y="52" text-anchor="middle" font-family="Exo 2, Heebo, sans-serif" font-size="19" font-weight="700" fill="#fff">${Math.round(sp*100)}%</text><text x="50" y="66" text-anchor="middle" font-size="9" fill="#cfe8ff">מההכנסה</text></svg><div class="cap">הקו הלבן: איפה כדאי להיות היום (${Math.round(ap*100)}%)</div><span class="st ${st}">${diff>=0?`בפלוס ${fmt(diff)} ₪`:`חריגה ${fmt(-diff)} ₪`}</span>`}
+ else $("ovp2").innerHTML='<h2>הוצאות מול הכנסות</h2><div class="m">הזינו הכנסות ברישום</div>';
+}
 function render(first){
  GOAL=+S.goal||5000;PAY=+S.pay||30;
  const c=calc(),dn=today.getDate(),sk=streak(),dl=dim-dn+1;
@@ -467,6 +492,7 @@ function render(first){
  <div class="kpi"><div class="s">הוצאות החודש</div><div class="v">${fmt(c.spent)} ₪</div><div class="s">${fmt(c.fx)} ₪ קבועות${c.an?` · ${fmt(c.an)} ₪ שנתיות`:""} · ${fmt(c.vr)} ₪ משתנות</div></div>
  <div class="kpi"><div class="s">שיעור חיסכון צפוי</div><div class="v ${rate>=.2?"g":rate<0?"r":""}">${tot>0?Math.round(rate*100)+"%":"–"}</div><div class="s">מומלץ 20% ומעלה</div></div>
  <div class="kpi mint"><div class="s">אפשר להוציא ביום</div><div class="v ${perDay<0?"r":""}">${tot>0?fmt(Math.max(0,perDay))+" ₪":"–"}</div><div class="s">${tot>0?(perDay<0?"היעד בסיכון החודש":"ועדיין לעמוד ביעד"):"הזינו הכנסות ברישום"}</div></div>`;
+ ovRender(c,tot,dn);
  const ccd=Math.min(28,Math.max(1,+S.ccday||10)),pdd=Math.min(dim,Math.max(1,+S.payday||10)),yy=today.getFullYear(),mm=today.getMonth();let nd,amt,fc=null;
  if(dn<=ccd){nd=new Date(yy,mm,ccd);amt=pc.vr}else{nd=new Date(yy,mm+1,ccd);amt=c.vr;fc=c.vr/dn*dim}
  const dd=Math.round((nd-new Date(yy,mm,dn))/864e5),nxA=(S.ann||[]).map(a=>{let mo=+a.mon-1-mm;if(mo<0)mo+=12;return{...a,mo}}).filter(a=>a.mo<=2).sort((a,b)=>a.mo-b.mo);
