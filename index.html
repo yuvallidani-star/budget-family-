@@ -329,7 +329,17 @@ select,input:not([type=checkbox]):not([type=radio]){height:46px}textarea{height:
    if(!t){throw{code:(j&&j.promptFeedback&&j.promptFeedback.blockReason)?"refused":"invalid_json"}}
    t=t.trim().replace(/^```(?:json)?\s*/,"").replace(/```$/,"");try{return JSON.parse(t)}catch(e){throw{code:"invalid_json"}}}
   return Object.freeze({json:json,limits:function(){return Promise.resolve({images:{maxCount:5}})}})})}).catch(function(){return null});return smP}
- window.claude={use:function(n){return n==="db"?getDb():n==="sample"?getSample():Promise.resolve(null)}};
+ /* WhatsApp pull via Whapi (token in Firestore doc ai/wa {token}); mimics the Pluggzy get_messages shape the app expects.
+    Message ids become "t<unix seconds>" so the hourly task and the site write the same doc (exp/wa_t<sec>). Throttled to save the free quota. */
+ var mcpP=null,WA_GAP=10*60*1000;
+ function getMcp(){if(mcpP)return mcpP;mcpP=getDb().then(function(d){if(!d)return null;return d.doc("ai/wa").get().then(function(sn){var c=sn.exists?sn.data():null;if(!c||!c.token)return null;
+  return Object.freeze({listTools:function(){return Promise.resolve({servers:[{tools:[{name:"get_messages"}]}]})},
+   callTool:async function(srv,tool,args){var now=Date.now(),lt=0;try{lt=+localStorage.getItem("budwa")||0}catch(e){}
+    if(now-lt<WA_GAP)return {payload:{items:[]}};try{localStorage.setItem("budwa",String(now))}catch(e){}
+    var r=await fetch("https://gate.whapi.cloud/messages/list/"+encodeURIComponent(args.chat_id)+"?count="+(args.limit||30),{headers:{Authorization:"Bearer "+c.token}});
+    if(!r.ok)throw{code:"api_"+r.status};var j=await r.json();
+    return {payload:{items:(j.messages||[]).filter(function(m){return m.type==="text"&&m.text}).map(function(m){return {at:new Date(m.timestamp*1000).toISOString(),from:m.from_me?"me":(m.from||"other"),text:m.text.body,message_id:"t"+m.timestamp,deleted:false}})}}}})})}).catch(function(){return null});return mcpP}
+ window.claude={use:function(n){return n==="db"?getDb():n==="sample"?getSample():n==="mcp"?getMcp():Promise.resolve(null)}};
  window.BUD_NOKEY=!key;
 })();
 </script>
@@ -828,7 +838,7 @@ $("stl").onclick=e=>{const o=e.target.closest("[data-so]"),x=e.target.closest("[
 /* whatsapp pull */
 const WAC="972509160185-1438893593@g.us",WAA="f60e8d32-0072-4ebc-9ef4-5171ff49795a",WAX={"בריאות ופארם":["פארם","תרופ","רופא","סופר-פארם","בריאות","קופת"],"קניות":["סופר","מכולת","שופרסל","רמי לוי","ירקות","פירות","מאפייה","אוכל"],"ביגוד":["בגד","נעל","חולצ","מכנס","שמלה"],"הוצאות קבועות":["ארנונה","חשמל","מים","גז","ועד","שכירות","משכנתא","ביטוח","אינטרנט","סלולר","טלפון"],"אוכל בחוץ":["מסעד","קפה","פיצה","וולט","שווארמה","פלאפל","המבורגר","סושי","משלוח"],"רכב ודלק":["דלק","רכב","חניה","טסט","מוסך","כביש"],"בית ותחזוקה":["תיקון","כלים","ריהוט","רהיט","איקאה","בית","ניקיון"],"בילויים ופנאי":["סרט","בילוי","טיול","קולנוע","הופעה","מתנה"],"הזמנות באינטרנט":["אמזון","עלי","שיין","אונליין","טמו","אינטרנט"]};
 const waCat=w=>{if(CATS.includes(w))return w;for(const k in WAX)if(WAX[k].some(x=>w.includes(x)))return k;return "אחר"};
-function waParse(t){t=String(t||"").trim().replace(/\s+/g," ");const N="(\\d{1,3}(?:,\\d{3})+(?:\\.\\d+)?|\\d+(?:\\.\\d+)?)",D="\\s*[-–—]\\s*";let m=t.match(new RegExp("^([^\\d]+?)"+D+"₪?\\s*"+N+"\\s*(?:₪|ש\"ח|שח)?$")),c,a;if(m){c=m[1];a=m[2]}else{m=t.match(new RegExp("^₪?\\s*"+N+"\\s*₪?"+D+"([^\\d]+)$"));if(!m)return null;a=m[1];c=m[2]}c=c.trim();a=+a.replace(/,/g,"");return c&&a>0&&a<1e6?{c,a}:null}
+function waParse(t){t=String(t||"").trim().replace(/\s+/g," ");const N="(\\d{1,3}(?:,\\d{3})+(?:\\.\\d+)?|\\d+(?:\\.\\d+)?)",D="\\s*[-–—]\\s*";let m=t.match(new RegExp("^([^\\d]+?)"+D+"₪?\\s*"+N+"\\s*(?:₪|ש\"ח|שח)?$")),c,a;if(m){c=m[1];a=m[2]}else{m=t.match(new RegExp("^₪?\\s*"+N+"\\s*₪?"+D+"([^\\d]+)$"));if(!m)return null;a=m[1];c=m[2]}c=c.trim();if(/(^|\s)[בלמהוכש]$|בשעה$|^ב$/.test(c))return null;a=+a.replace(/,/g,"");return c&&a>0&&a<1e6?{c,a}:null}
 const waDay=x=>{try{return new Intl.DateTimeFormat("en-CA",{timeZone:"Asia/Jerusalem"}).format(new Date(x))}catch(e){return TD}};
 let WAM=null,WAB=0,WAT=0;
 async function waSync(){if(WAB||!DB||document.hidden||ME()!=="1")return;WAB=1;try{
