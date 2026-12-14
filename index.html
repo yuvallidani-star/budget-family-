@@ -201,6 +201,7 @@ select,input:not([type=checkbox]):not([type=radio]){height:46px}textarea{height:
 @media(max-width:760px){.kpis{grid-template-columns:repeat(2,minmax(0,1fr))}.two{grid-template-columns:minmax(0,1fr);gap:0}}
 @media(max-width:640px){.ringbox{max-width:290px}.holo .hp,.card{padding:14px}.kpis{gap:8px;margin-bottom:10px}.kpi{padding:10px 12px}.kpi .v{font-size:20px}.hide-s{display:none!important}.two.keep{grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:10px}.two.keep h2{font-size:15px}#tip{min-height:0;padding:10px}.holo{grid-template-columns:minmax(0,1fr)}.reg{flex-direction:column}.rail{position:static;flex-direction:row;width:100%;overflow-x:auto;padding-bottom:2px}.rail button{flex:1 0 82px;backdrop-filter:none;-webkit-backdrop-filter:none;background:rgba(11,44,94,.78)}table{font-size:13px}th,td{padding:6px 4px}}
 #t0 .kpis,#t0 #cc,#t0 .two.keep{display:none!important}
+header.top .pills{display:none!important}
 .ovx{display:grid;grid-template-columns:minmax(0,1fr) 150px;gap:12px;margin-bottom:14px;align-items:stretch}
 .ovx>.card{margin:0}.ovt h2,.ovc h2{font-size:15px;margin:0 0 8px}
 .ovt table{width:100%;border-collapse:collapse;table-layout:fixed}.ovt td{padding:6px 2px;border-bottom:1px solid var(--line);vertical-align:middle}.ovt tr:last-child td{border-bottom:0}
@@ -216,13 +217,14 @@ select,input:not([type=checkbox]):not([type=radio]){height:46px}textarea{height:
 <div class="pills"><button type="button" class="pill pme" id="pme" aria-label="החלפת משתמש"></button><span class="pill" id="pst"></span><span class="pill" id="plv"></span><span class="pill" id="pbc"></span></div></header>
 <main>
 <section class="tab on" id="t0">
- <div class="ban" id="bn" hidden></div><div class="ban" id="mg" hidden></div>
+ <div class="ban" id="mg" hidden></div>
  <div class="holo" id="holo">
   <div class="hp figs" id="sum"></div>
   <div class="ringbox" id="twr" title="לחיצה לטיפ פיננסי"><div id="cv" style="position:absolute;inset:0"></div></div>
   <div class="hp"><div class="lbl hide-s">שלב החיסכון</div><span class="stage" id="ttl"></span><div id="tip">לחצו על הטבעת לטיפ פיננסי</div><div class="m hide-s" id="hrn"></div></div>
  </div>
  <div class="ovx"><div class="card ovt"><h2>10 ההוצאות האחרונות</h2><div id="ovl10"></div></div><div class="ovs"><div class="ovc" id="ovp1"></div><div class="ovc" id="ovp2"></div></div></div>
+ <div class="ban" id="bn" hidden></div>
  <div class="kpis" id="kp"></div>
  <div class="card soft" id="cc"></div>
  <div class="two keep"><div class="card" id="lvc"></div><div class="card" id="wk"></div></div>
