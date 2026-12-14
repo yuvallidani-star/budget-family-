@@ -252,7 +252,7 @@ select,input:not([type=checkbox]):not([type=radio]){height:46px}textarea{height:
   <div style="margin:10px 0"><button id="anadd">הוספת הוצאה שנתית</button></div><div id="anl"></div></div></div>
  <div class="pp" id="p4">
   <div class="card"><h2>צילום קבלה</h2>
-  <div class="m" style="margin-bottom:12px">צלמו קבלה מהסופר. Claude יקרא ממנה את הרשת, המוצרים והמחירים, וכך תוכלו להשוות סופרים בלשונית ניתוח ← מחירים. בקבלה ארוכה אפשר לבחור כמה תמונות.</div>
+  <div class="m" style="margin-bottom:12px">צלמו קבלה מהסופר. ה-AI יקרא ממנה את הרשת, המוצרים והמחירים, וכך תוכלו להשוות סופרים בלשונית ניתוח ← מחירים. בקבלה ארוכה אפשר לבחור כמה תמונות.</div>
   <div id="rcin"><div class="row"><div><label class="up" for="rcc">צילום עכשיו</label><input id="rcc" type="file" accept="image/*" capture="environment" hidden></div><div><label class="up s" for="rcg">בחירה מהגלריה</label><input id="rcg" type="file" accept="image/*" multiple hidden></div></div></div>
   <div id="rcst" class="m" style="margin-top:12px"></div><div id="rcrev"></div></div>
   <div class="card"><h2>קבלות שנשמרו</h2><div id="rcl"></div></div>
@@ -315,7 +315,21 @@ select,input:not([type=checkbox]):not([type=radio]){height:46px}textarea{height:
   var app=firebase.apps.length?firebase.app():firebase.initializeApp(CFG),fs=app.firestore();if(window.BUD_EMU)fs.useEmulator("127.0.0.1",8080);
   try{fs.enablePersistence({synchronizeTabs:true}).catch(function(){})}catch(e){}
   var root="f/"+key+"/",w={collection:function(p){return fs.collection(root+p)},doc:function(p){return fs.doc(root+p)}};res(Object.freeze(w))}catch(e){res(null)}});return dbP}
- window.claude={use:function(n){return n==="db"?getDb():Promise.resolve(null)}};
+ /* AI (receipts, statements) via Gemini; key + model stored in Firestore doc ai/main {gk, model} */
+ var smP=null;
+ function b64(blob){return new Promise(function(res,rej){var r=new FileReader();r.onload=function(){res(String(r.result).split(",")[1])};r.onerror=rej;r.readAsDataURL(blob)})}
+ function getSample(){if(smP)return smP;smP=getDb().then(function(d){if(!d)return null;return d.doc("ai/main").get().then(function(sn){var c=sn.exists?sn.data():null;if(!c||!c.gk)return null;
+  var model=c.model||"gemini-3.6-flash",quick=c.quick||model;
+  async function json(input,opts){opts=opts||{};var parts=[{text:String(input)+"\n\nהחזר JSON תקין בלבד."}];
+   for(var i=0;i<(opts.images||[]).length;i++){var b=opts.images[i];parts.push({inline_data:{mime_type:b.type||"image/jpeg",data:await b64(b)}})}
+   var m=opts.modelTier==="quick"?quick:model,r;
+   try{r=await fetch("https://generativelanguage.googleapis.com/v1beta/models/"+m+":generateContent?key="+encodeURIComponent(c.gk),{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({contents:[{role:"user",parts:parts}],generationConfig:{responseMimeType:"application/json",temperature:0}})})}catch(e){throw{code:"network"}}
+   if(r.status===429)throw{code:"rate_limited"};if(!r.ok)throw{code:"api_"+r.status};
+   var j=await r.json(),t=j&&j.candidates&&j.candidates[0]&&j.candidates[0].content&&(j.candidates[0].content.parts||[]).map(function(x){return x.text||""}).join("");
+   if(!t){throw{code:(j&&j.promptFeedback&&j.promptFeedback.blockReason)?"refused":"invalid_json"}}
+   t=t.trim().replace(/^```(?:json)?\s*/,"").replace(/```$/,"");try{return JSON.parse(t)}catch(e){throw{code:"invalid_json"}}}
+  return Object.freeze({json:json,limits:function(){return Promise.resolve({images:{maxCount:5}})}})})}).catch(function(){return null});return smP}
+ window.claude={use:function(n){return n==="db"?getDb():n==="sample"?getSample():Promise.resolve(null)}};
  window.BUD_NOKEY=!key;
 })();
 </script>
@@ -691,11 +705,11 @@ function renderRcp(){
 }
 $("rcl").onclick=e=>{const a=e.target.closest("[data-r]");if(a){e.preventDefault();const o=S.rcp.find(x=>x.id===a.dataset.r);S.rcp=S.rcp.filter(x=>x.id!==a.dataset.r);dbDel("rcp/"+a.dataset.r);render();toast("הקבלה נמחקה",o&&(()=>{S.rcp.push(o);dbPut("rcp/"+o.id,o);render()}))}};
 const busy=t=>`<div class="busy"><span class="spin"></span><span>${esc(t)}</span></div>`;
-const errText=e=>({not_granted:"לא אושרה גישה ל-Claude. אפשר לאשר אותה בתפריט ההרשאות של האפליקציה.",rate_limited:"הגעתם למגבלת השימוש כרגע. נסו שוב מאוחר יותר.",image_rejected:"התמונה לא נקראה. נסו צילום חד יותר.",invalid_json:"Claude לא הצליח לקרוא את הקובץ. נסו שוב או צילום ברור יותר.",refused:"Claude לא יכול לעבד את הקובץ הזה.",images_unavailable:"שליחת תמונות לא זמינה בתצוגה הזו."}[e&&e.code]||"משהו השתבש. נסו שוב.");
+const errText=e=>({not_granted:"אין גישה ל-AI כרגע. נסו שוב מאוחר יותר.",rate_limited:"הגעתם למגבלת השימוש כרגע. נסו שוב מאוחר יותר.",image_rejected:"התמונה לא נקראה. נסו צילום חד יותר.",invalid_json:"ה-AI לא הצליח לקרוא את הקובץ. נסו שוב או צילום ברור יותר.",refused:"ה-AI לא יכול לעבד את הקובץ הזה.",images_unavailable:"שליחת תמונות לא זמינה בתצוגה הזו."}[e&&e.code]||"משהו השתבש. נסו שוב.");
 async function readReceipt(files){
- if(!SMP||!LIM||!LIM.images){$("rcst").textContent="צילום קבלות עובד רק בגרסת Claude של האפליקציה.";return}
+ if(!SMP||!LIM||!LIM.images){$("rcst").textContent="צילום קבלות עוד לא הופעל באתר.";return}
  const fs=[...files].slice(0,LIM.images.maxCount||5);if(!fs.length)return;
- $("rcst").innerHTML=busy("Claude קורא את הקבלה. זה לוקח בערך חצי דקה...");$("rcrev").innerHTML="";
+ $("rcst").innerHTML=busy("ה-AI קורא את הקבלה. זה לוקח בערך חצי דקה...");$("rcrev").innerHTML="";
  try{const r=await SMP.json(`אלו ${fs.length>1?fs.length+" תמונות של אותה קבלה":"תמונה של קבלה"} מחנות בישראל (בדרך כלל סופרמרקט). קרא את כל שורות המוצרים.
 החזר רק JSON בצורה הזו:
 {"store":"שם הרשת המוכר, למשל שופרסל, רמי לוי, ויקטורי, יוחננוף, אושר עד","branch":"שם הסניף או ריק","date":"YYYY-MM-DD או ריק","total":סכום לתשלום,"items":[{"name":"שם השורה כפי שמופיע","item":"שם מוצר כללי ומנורמל בעברית שאפשר להשוות בין רשתות, למשל עגבניות, מלפפונים, חזה עוף, חלב 3% 1 ליטר, ביצים L 12","qty":כמות או משקל,"unit":"קג או יח","price":סכום השורה אחרי הנחה,"unitPrice":מחיר לק״ג או ליחידה}]}
@@ -750,9 +764,9 @@ async function aiCat(rows,st){const unk=[...new Set(rows.filter(t=>!t.cat&&guess
 $("clf").onchange=async e=>{const fs=[...e.target.files];e.target.value="";if(!fs.length)return;if(!CL.key)resetCL();
  const own=+$("clw").value===2?S.n2:S.n1,st=$("clst");let added=0;
  for(const f of fs){const fk=f.name+"|"+f.size;if(CL.files.has(fk)){toast("הקובץ "+f.name+" כבר הועלה");continue}
-  st.innerHTML=busy("קורא את "+f.name+(/\.(xlsx|xls|csv)$/i.test(f.name)?"...":". Claude קורא את הפירוט, זה יכול לקחת עד דקה..."));
+  st.innerHTML=busy("קורא את "+f.name+(/\.(xlsx|xls|csv)$/i.test(f.name)?"...":". ה-AI קורא את הפירוט, זה יכול לקחת עד דקה..."));
   try{const rows=await readStatement(f);CL.files.add(fk);rows.forEach(r=>CL.raw.push({...r,own}));added+=rows.length;st.innerHTML=`<span class="m">נקראו ${rows.length} עסקאות מ-${esc(f.name)}.</span>`}
-  catch(err){st.innerHTML=`<span class="r">${esc(f.name)}: ${err&&err.code==="type"?"סוג קובץ לא נתמך.":err&&err.code==="unavailable"?"קריאת PDF וצילומים עובדת כשפותחים את האפליקציה ב-Claude. Excel עובד תמיד.":esc(errText(err))}</span>`}}
+  catch(err){st.innerHTML=`<span class="r">${esc(f.name)}: ${err&&err.code==="type"?"סוג קובץ לא נתמך.":err&&err.code==="unavailable"?"קריאת PDF וצילומים עוד לא הופעלה באתר. Excel עובד תמיד.":esc(errText(err))}</span>`}}
  await aiCat(CL.raw,st);
  if(added)st.insertAdjacentHTML("beforeend",`<div class="m">סה״כ ${CL.raw.length} עסקאות בפירוטים שהועלו. אפשר להעלות עוד פירוט, למשל של ${esc(+$("clw").value===2?S.n1:S.n2)}.</div>`);
  computeCL();renderCL()};
@@ -786,9 +800,9 @@ $("clrev").onclick=e=>{if(e.target.id!=="clok")return;const p=clPlan(),k=CL.key;
 
 /* credit card statement analysis */
 $("stf").onchange=async e=>{const fs=[...e.target.files];e.target.value="";if(!fs.length)return;const own=+$("stw").value===2?S.n2:S.n1,st=$("stst"),rows=[],names=[];
- for(const f of fs){st.innerHTML=busy("קורא את "+f.name+(/\.(xlsx|xls|csv)$/i.test(f.name)?"...":". Claude קורא את הפירוט, זה יכול לקחת עד דקה..."));
+ for(const f of fs){st.innerHTML=busy("קורא את "+f.name+(/\.(xlsx|xls|csv)$/i.test(f.name)?"...":". ה-AI קורא את הפירוט, זה יכול לקחת עד דקה..."));
   try{const r=await readStatement(f);r.forEach(x=>rows.push({date:x.date,merchant:x.merchant,amount:x.amount,cat:x.cat||null}));names.push(f.name)}
-  catch(err){st.innerHTML=`<span class="r">${esc(f.name)}: ${err&&err.code==="type"?"סוג קובץ לא נתמך.":err&&err.code==="unavailable"?"קריאת PDF וצילומים עובדת כשפותחים את האפליקציה ב-Claude. Excel עובד תמיד.":esc(errText(err))}</span>`;return}}
+  catch(err){st.innerHTML=`<span class="r">${esc(f.name)}: ${err&&err.code==="type"?"סוג קובץ לא נתמך.":err&&err.code==="unavailable"?"קריאת PDF וצילומים עוד לא הופעלה באתר. Excel עובד תמיד.":esc(errText(err))}</span>`;return}}
  if(!rows.length){st.innerHTML='<span class="r">לא נמצאו עסקאות בקובץ.</span>';return}
  st.innerHTML="";await aiCat(rows,st);rows.sort((a,b)=>b.date.localeCompare(a.date));
  ST={id:uid(),name:names.join(", "),own,at:TD,rows,by:meName()};S.stm.push(ST);dbPut("stm/"+ST.id,ST);STO=new Set();
