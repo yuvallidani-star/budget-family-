@@ -389,6 +389,20 @@ nav #nav .np span{transition:transform .2s;display:block}nav.fo #nav .np span{tr
 .bcm{color:#5a6b7e;font-size:14px;text-align:center}
 .bcr{display:flex;flex-direction:column;gap:10px;background:#f5f9fe;border:1px solid #e3ebf3;border-radius:14px;padding:12px;color:#14263b;font-size:14.5px}
 .bcr a.up{text-decoration:none;text-align:center}
+
+/* editable receipt items (2026-12-15) */
+.rch,.rce{display:grid;grid-template-columns:minmax(0,1fr) 64px 74px 28px;gap:6px;align-items:start}
+.rch{font-size:12px;color:#7a8a9c;padding:0 2px 4px}
+.rce{padding:6px 0;border-top:1px solid #eef2f7}
+.rce input{min-height:38px;padding:7px 8px!important;font-size:14.5px!important;border-radius:10px!important}
+.rce input[type=number]{text-align:center;direction:ltr;padding:7px 4px!important}
+.rce .m{font-size:11.5px;margin-top:2px;padding:0 4px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.rce.warn input[data-f=price],.rce.warn input[data-f=qty]{background:#fff6e5!important;border-color:#f2c46d!important}
+.rcdel{width:30px!important;min-height:38px!important;padding:0!important;background:transparent!important;color:#a0aec0!important;box-shadow:none!important;font-size:15px}
+.rcdel:hover{color:#e0465f!important}
+.rcadd{margin-top:8px;min-height:40px}
+#rcsum .r{color:#e0465f;margin-top:4px}#rcsum .ok{color:#1f9d55;font-weight:700}
+.rco{cursor:pointer;flex:1}
 </style></head><body><div id="ovl"></div><aside class="drw" id="drw" aria-label="תפריט"><div class="dh"><b>תפריט</b><button id="drx" aria-label="סגירת תפריט" data-i="close"></button></div><div id="drl"></div></aside><div id="bgf"></div><canvas id="bgc"></canvas><canvas id="cf"></canvas><div id="toast" role="status"></div><div id="lgn" hidden><div class="lgc"><div class="lgo"><svg viewBox="0 0 120 120" width="96" height="96" aria-hidden="true"><circle cx="60" cy="60" r="54" fill="none" stroke="#1b8dff" stroke-opacity=".3" stroke-dasharray="2 6"/><circle cx="60" cy="60" r="44" fill="none" stroke="url(#lgg)" stroke-width="7" stroke-linecap="round" stroke-dasharray="210 280" transform="rotate(-90 60 60)"/><defs><linearGradient id="lgg" x1="0" x2="1"><stop offset="0" stop-color="#8fe8ff"/><stop offset="1" stop-color="#1b8dff"/></linearGradient></defs><text x="60" y="68" text-anchor="middle" font-size="24" font-weight="700" fill="#1b8dff" font-family="Exo 2,Heebo,sans-serif">₪</text></svg></div><h1>התקציב שלנו</h1><div class="lgq">מי נכנס?</div><div class="lgb" id="lgb"></div><div class="m" id="lgh">כל מה שתרשמו יירשם על שם מי שנכנס. אפשר להחליף בכל רגע מהכפתור למעלה.</div></div></div>
 <header class="top"><div class="tl"><button class="mbtn" id="menu" aria-label="פתיחת תפריט" data-i="menu"></button><div><h1>התקציב שלנו</h1><div class="mo" id="mon"></div></div></div>
 <div class="pills"><button type="button" class="pill pme" id="pme" aria-label="החלפת משתמש"></button><span class="pill" id="pst"></span><span class="pill" id="plv"></span><span class="pill" id="pbc"></span></div></header>
@@ -1044,23 +1058,35 @@ function renderPrices(){
 }
 let RC=null;
 function renderRcp(){
- $("rcl").innerHTML=S.rcp.length?S.rcp.slice().sort((a,b)=>String(b.date).localeCompare(String(a.date))).slice(0,6).map(r=>`<div class="li"><span>${esc(r.store)}${r.branch?` <span class="m">· ${esc(r.branch)}</span>`:""}<br><span class="m">${esc(r.date?r.date.slice(8)+"/"+r.date.slice(5,7):"")} · ${(r.items||[]).length} מוצרים</span></span><span><b>${fmt(r.total)} ₪</b><a href="#" class="x" data-r="${esc(r.id)}" aria-label="מחיקה">✕</a></span></div>`).join(""):'<div class="m">עוד לא נשמרו קבלות</div>';
+ $("rcl").innerHTML=S.rcp.length?S.rcp.slice().sort((a,b)=>String(b.date).localeCompare(String(a.date))).slice(0,6).map(r=>`<div class="li"><span class="rco" data-re="${esc(r.id)}" role="button" tabindex="0" title="עריכה">${esc(r.store)}${r.branch?` <span class="m">· ${esc(r.branch)}</span>`:""}<br><span class="m">${esc(r.date?r.date.slice(8)+"/"+r.date.slice(5,7):"")} · ${(r.items||[]).length} מוצרים</span></span><span><b>${fmt(r.total)} ₪</b><a href="#" class="x" data-r="${esc(r.id)}" aria-label="מחיקה">✕</a></span></div>`).join(""):'<div class="m">עוד לא נשמרו קבלות</div>';
 }
-$("rcl").onclick=e=>{const a=e.target.closest("[data-r]");if(a){e.preventDefault();const o=S.rcp.find(x=>x.id===a.dataset.r);S.rcp=S.rcp.filter(x=>x.id!==a.dataset.r);dbDel("rcp/"+a.dataset.r);render();toast("הקבלה נמחקה",o&&(()=>{S.rcp.push(o);dbPut("rcp/"+o.id,o);render()}))}};
+$("rcl").onclick=e=>{const o=e.target.closest("[data-re]");if(o){const r=S.rcp.find(x=>x.id===o.dataset.re);if(r){RC={...JSON.parse(JSON.stringify(r)),_edit:true};$("rcst").textContent="";showRC();$("rcrev").scrollIntoView({behavior:"smooth",block:"start"})}return}const a=e.target.closest("[data-r]");if(a){e.preventDefault();const o=S.rcp.find(x=>x.id===a.dataset.r);S.rcp=S.rcp.filter(x=>x.id!==a.dataset.r);dbDel("rcp/"+a.dataset.r);render();toast("הקבלה נמחקה",o&&(()=>{S.rcp.push(o);dbPut("rcp/"+o.id,o);render()}))}};
 const busy=t=>`<div class="busy"><span class="spin"></span><span>${esc(t)}</span></div>`;
 const errText=e=>({not_granted:"אין גישה ל-AI כרגע. נסו שוב מאוחר יותר.",rate_limited:"הגעתם למגבלת השימוש כרגע. נסו שוב מאוחר יותר.",image_rejected:"התמונה לא נקראה. נסו צילום חד יותר.",invalid_json:"ה-AI לא הצליח לקרוא את הקובץ. נסו שוב או צילום ברור יותר.",refused:"ה-AI לא יכול לעבד את הקובץ הזה.",images_unavailable:"שליחת תמונות לא זמינה בתצוגה הזו."}[e&&e.code]||"משהו השתבש. נסו שוב.");
 const RCQ=what=>`${what} מחנות בישראל (בדרך כלל סופרמרקט). קרא את כל שורות המוצרים.
 החזר רק JSON בצורה הזו:
 {"store":"שם הרשת המוכר, למשל שופרסל, רמי לוי, ויקטורי, יוחננוף, אושר עד","branch":"שם הסניף או ריק","date":"YYYY-MM-DD או ריק","total":סכום לתשלום,"items":[{"name":"שם השורה כפי שמופיע","item":"שם מוצר כללי ומנורמל בעברית שאפשר להשוות בין רשתות, למשל עגבניות, מלפפונים, חזה עוף, חלב 3% 1 ליטר, ביצים L 12","qty":כמות או משקל,"unit":"קג או יח","price":סכום השורה אחרי הנחה,"unitPrice":מחיר לק״ג או ליחידה}]}
-אם יש הנחה בשורה נפרדת, הפחת אותה מהמוצר שאליו היא שייכת. כל המספרים כמספרים, לא כמחרוזות.`;
-function rcFrom(r){if(!r||!Array.isArray(r.items))throw{code:"invalid_json"};return {id:uid(),store:String(r.store||"לא ידוע").trim(),branch:String(r.branch||"").trim(),date:/^\d{4}-\d{2}-\d{2}$/.test(r.date||"")?r.date:TD,total:+r.total||0,items:r.items.map(it=>({name:String(it.name||""),item:String(it.item||it.name||""),qty:+it.qty||1,unit:it.unit==="קג"?"קג":"יח",price:+it.price||0,unitPrice:+it.unitPrice||0})).filter(it=>it.item&&it.price),at:TD,by:meName()};
+אם יש הנחה בשורה נפרדת, הפחת אותה מהמוצר שאליו היא שייכת. כל המספרים כמספרים, לא כמחרוזות.
+כללי דיוק:
+- קרא כל ספרה בזהירות. שים לב לנקודה העשרונית (12.90 ולא 1290), ולהבדל בין 1 ל-7, 3 ל-8, 5 ל-6, 0 ל-8.
+- price הוא הסכום הסופי של השורה (כמות כפול מחיר, פחות הנחה). במוצר שקול, qty הוא המשקל בק״ג.
+- פיקדון על בקבוקים הוא שורה נפרדת בשם "פיקדון".
+- אל תכלול שורות שאינן מוצרים: סה״כ, מע״מ, עודף, אמצעי תשלום, אשראי, מזומן, נקודות, "חסכת", מספרי עסקה.
+- אל תמציא מוצרים ואל תדלג על שורות. אם שורה לא קריאה, כתוב את מה שאפשר לקרוא.
+- total הוא הסכום לתשלום בתחתית הקבלה. לפני שאתה מחזיר, בדוק שסכום כל ה-price שווה ל-total. אם לא, קרא שוב את השורות והמספרים ותקן.`;
+const RCFIX=(prev,gap)=>`בקריאה קודמת של הקבלה הזו התקבל ה-JSON שלמטה, אבל סכום השורות שונה מהסכום לתשלום ב-${gap.toFixed(2)} ₪. קרא שוב את הקבלה בזהירות, שורה אחר שורה: חפש ספרות שנקראו לא נכון, שורה שחסרה או כפולה, הנחה שלא הופחתה, ומחיר ליחידה שנכתב במקום סכום השורה. החזר את ה-JSON המתוקן המלא באותו מבנה בדיוק.\n\n`+JSON.stringify(prev);
+const rcN=v=>{if(typeof v==="number")return v;const n=parseFloat(String(v??"").replace(/[^\d.\-]/g,""));return isNaN(n)?0:n};
+function rcFrom(r){if(!r||!Array.isArray(r.items))throw{code:"invalid_json"};r.items.forEach(it=>{it.qty=rcN(it.qty)||1;it.unitPrice=rcN(it.unitPrice);it.price=rcN(it.price);if(!it.price&&it.unitPrice)it.price=it.unitPrice*it.qty;it.price=Math.round(it.price*100)/100});r.total=rcN(r.total);return {id:uid(),store:String(r.store||"לא ידוע").trim(),branch:String(r.branch||"").trim(),date:/^\d{4}-\d{2}-\d{2}$/.test(r.date||"")?r.date:TD,total:+r.total||0,items:r.items.map(it=>({name:String(it.name||""),item:String(it.item||it.name||""),qty:+it.qty||1,unit:it.unit==="קג"?"קג":"יח",price:+it.price||0,unitPrice:+it.unitPrice||0})).filter(it=>it.item&&it.price),at:TD,by:meName()};
   }
+const rcGap=x=>x.total?Math.abs(x.items.reduce((a,i)=>a+i.price,0)-x.total):0;
+async function rcVerify(x,opts){if(rcGap(x)<=1||!x.items.length)return x;$("rcst").innerHTML=busy("הסכומים לא מסתדרים. בודק את הקבלה שוב ומתקן...");
+ try{const r=await SMP.json(RCFIX({store:x.store,date:x.date,total:x.total,items:x.items.map(({name,item,qty,unit,price,unitPrice})=>({name,item,qty,unit,price,unitPrice}))},rcGap(x)),opts);const y=rcFrom(r);y.id=x.id;if(y.items.length&&rcGap(y)<rcGap(x))return y}catch(e){}return x}
 async function readReceipt(files){
  if(!SMP||!LIM||!LIM.images){$("rcst").textContent="צילום קבלות עוד לא הופעל באתר.";return}
  const fs=[...files].slice(0,LIM.images.maxCount||5);if(!fs.length)return;
  $("rcst").innerHTML=busy("ה-AI קורא את הקבלה. זה לוקח בערך חצי דקה...");$("rcrev").innerHTML="";
  try{const r=await SMP.json(RCQ(fs.length>1?"אלו "+fs.length+" תמונות של אותה קבלה":"זו תמונה של קבלה"),{images:fs});
-  RC=rcFrom(r);
+  RC=await rcVerify(rcFrom(r),{images:fs});
   $("rcst").textContent="";showRC()}catch(e){$("rcst").textContent=errText(e)}
 }
 /* barcode / QR on receipts (2026-12-15) */
@@ -1089,21 +1115,34 @@ function bcGot(t){t=String(t).trim();try{navigator.vibrate&&navigator.vibrate(60
  $("rcst").innerHTML=`<div class="bcr"><div>נסרק הקוד <b dir="ltr">${esc(t.slice(0,60))}</b></div><div class="m">זה מספר עסקה של הקופה, ואין בו את המוצרים והמחירים. כדי לשמור את הקבלה, צלמו אותה עצמה.</div><label class="up" for="rcc">צילום הקבלה</label></div>`}
 async function readReceiptUrl(u){const ue=esc(u);
  $("rcst").innerHTML=busy("נמצאה קבלה דיגיטלית. קורא אותה מהקישור, זה לוקח בערך חצי דקה...");
- try{const r=await SMP.json(RCQ("זו קבלה דיגיטלית בכתובת "+u+" . פתח את הכתובת וקרא את הקבלה. זו קבלה"),{url:u});RC=rcFrom(r);if(!RC.items.length&&!RC.total)throw{code:"invalid_json"};$("rcst").innerHTML=`<div class="m">נקרא מהקבלה הדיגיטלית · <a href="${ue}" target="_blank" rel="noopener">פתיחת המקור</a></div>`;showRC()}
+ try{const r=await SMP.json(RCQ("זו קבלה דיגיטלית בכתובת "+u+" . פתח את הכתובת וקרא את הקבלה. זו קבלה"),{url:u});RC=rcFrom(r);if(!RC.items.length&&!RC.total)throw{code:"invalid_json"};RC=await rcVerify(RC,{url:u});$("rcst").innerHTML=`<div class="m">נקרא מהקבלה הדיגיטלית · <a href="${ue}" target="_blank" rel="noopener">פתיחת המקור</a></div>`;showRC()}
  catch(e){$("rcst").innerHTML=`<div class="bcr">לא הצלחתי לקרוא את הקבלה מהקישור.<a class="up s" href="${ue}" target="_blank" rel="noopener">פתיחת הקבלה</a><div class="m">פתחו אותה, צלמו מסך והעלו כאן מהגלריה.</div></div>`}}
 $("rcb").onclick=bcOpen;$("bcx").onclick=bcClose;$("bcs").onclick=e=>{if(e.target.id==="bcs")bcClose()};$("bci").onchange=e=>{bcImg(e.target.files[0]);e.target.value=""};
 document.addEventListener("keydown",e=>{if(e.key==="Escape"&&!$("bcs").hidden)bcClose()});
 document.addEventListener("visibilitychange",()=>{if(document.hidden&&BC)bcClose()});
+function rcSumLine(){const sum=RC.items.reduce((a,i)=>a+(+i.price||0),0),gap=RC.total?sum-RC.total:0,el=$("rcsum");if(!el)return;
+ el.innerHTML=`${RC.items.length} מוצרים · סכום השורות <b>${fmt2(sum)} ₪</b>${RC.total?` · בקבלה <b>${fmt2(RC.total)} ₪</b>`:""}${Math.abs(gap)>1?`<div class="r">פער של ${fmt2(Math.abs(gap))} ₪. בדקו את השורות המסומנות או שורה שחסרה.</div>`:RC.total?` <span class="ok">✓ מתאים</span>`:""}`;
+ RC.items.forEach((it,i)=>{const row=document.querySelector(`#rcrev .rce[data-i="${i}"]`);if(row)row.classList.toggle("warn",!(+it.price>0)||(it.unitPrice>0&&Math.abs(it.unitPrice*it.qty-it.price)>Math.max(1,it.price*.25)))})}
 function showRC(){if(!RC){$("rcrev").innerHTML="";return}
- const sum=RC.items.reduce((a,i)=>a+i.price,0),off=Math.abs(sum-RC.total)>1;
- $("rcrev").innerHTML=`<div class="pair" style="margin-top:12px"><div class="row"><div><label for="rcs">רשת</label><input id="rcs" value="${esc(RC.store)}"></div><div><label for="rcd">תאריך</label><input id="rcd" type="date" value="${esc(RC.date)}"></div></div>
- <div class="scroll" style="margin-top:12px"><table><thead><tr><th>מוצר</th><th class="n">כמות</th><th class="n">מחיר</th></tr></thead><tbody>${RC.items.map(i=>`<tr><td>${esc(i.item)}${i.item!==i.name?`<div class="m">${esc(i.name)}</div>`:""}</td><td class="n">${i.unit==="קג"?fmt2(i.qty)+" ק״ג":fmt(i.qty)}</td><td class="n">${fmt2(i.price)} ₪</td></tr>`).join("")}</tbody></table></div>
- <div class="m" style="margin-top:8px">${RC.items.length} מוצרים · סכום השורות ${fmt2(sum)} ₪ · סה״כ בקבלה ${fmt2(RC.total)} ₪${off?" (יש פער, כדאי לבדוק)":""}</div>
- <label style="display:flex;gap:8px;align-items:center;margin:12px 0;color:var(--ink);font-size:15px"><input type="checkbox" id="rcx"> להוסיף גם כהוצאה בקטגוריית קניות</label>
- <div class="m" style="margin:-6px 0 12px">השאירו כבוי אם הקנייה כבר נרשמה בוואטסאפ.</div>
- <div class="row"><div><button id="rcok">שמירת הקבלה</button></div><div><button class="s" id="rcno">ביטול</button></div></div></div>`}
-$("rcrev").onclick=e=>{if(e.target.id==="rcno"){RC=null;showRC()}if(e.target.id==="rcok"&&RC){RC.store=$("rcs").value.trim()||RC.store;RC.date=$("rcd").value||RC.date;S.rcp.push(RC);dbPut("rcp/"+RC.id,RC);
- if($("rcx").checked)addExp(meName(),RC.total,"קניות",RC.date,RC.store);RC=null;showRC();render();toast("הקבלה נשמרה")}};
+ $("rcrev").innerHTML=`<div class="pair" style="margin-top:12px">${RC._edit?`<div class="m" style="margin-bottom:8px">עריכת קבלה שנשמרה</div>`:""}<div class="row"><div><label for="rcs">רשת</label><input id="rcs" value="${esc(RC.store)}"></div><div><label for="rcd">תאריך</label><input id="rcd" type="date" value="${esc(RC.date)}"></div></div>
+ <div class="m" style="margin:12px 0 6px">אפשר לתקן כל שורה: שם, כמות ומחיר.</div>
+ <div class="rch"><span>מוצר</span><span>כמות</span><span>מחיר ₪</span><span></span></div>
+ <div id="rcitems">${RC.items.map((i,n)=>`<div class="rce" data-i="${n}"><div class="rcn"><input data-f="item" value="${esc(i.item)}" aria-label="שם המוצר" placeholder="שם המוצר">${i.name&&i.name!==i.item?`<div class="m">${esc(i.name)}</div>`:""}</div><input data-f="qty" type="number" inputmode="decimal" step="any" value="${+i.qty||1}" aria-label="כמות"><input data-f="price" type="number" inputmode="decimal" step="any" value="${+i.price||""}" aria-label="מחיר"><button type="button" class="rcdel" data-del="${n}" aria-label="מחיקת שורה">✕</button></div>`).join("")}</div>
+ <button type="button" class="s rcadd" id="rcadd">+ הוספת מוצר</button>
+ <div class="row" style="margin-top:10px"><div><label for="rctot">סה״כ לתשלום בקבלה ₪</label><input id="rctot" type="number" inputmode="decimal" step="any" value="${+RC.total||""}"></div></div>
+ <div class="m" id="rcsum" style="margin-top:8px"></div>
+ ${RC._edit?"":`<label style="display:flex;gap:8px;align-items:center;margin:12px 0;color:var(--ink);font-size:15px"><input type="checkbox" id="rcx"> להוסיף גם כהוצאה בקטגוריית קניות</label>
+ <div class="m" style="margin:-6px 0 12px">השאירו כבוי אם הקנייה כבר נרשמה בוואטסאפ.</div>`}
+ <div class="row" style="margin-top:12px"><div><button id="rcok">${RC._edit?"שמירת השינויים":"שמירת הקבלה"}</button></div><div><button class="s" id="rcno">ביטול</button></div></div></div>`;rcSumLine()}
+$("rcrev").oninput=e=>{const t=e.target;if(!RC)return;if(t.id==="rctot"){RC.total=+t.value||0;rcSumLine();return}const row=t.closest(".rce");if(!row||!t.dataset.f)return;const it=RC.items[+row.dataset.i];
+ if(t.dataset.f==="item"){it.item=t.value}else if(t.dataset.f==="qty"){const q=+t.value||0;if(it.unitPrice>0&&q>0)it.price=Math.round(it.unitPrice*q*100)/100,row.querySelector('[data-f="price"]').value=it.price;it.qty=q}else if(t.dataset.f==="price"){it.price=+t.value||0;if(it.qty>0)it.unitPrice=Math.round(it.price/it.qty*100)/100}rcSumLine()};
+$("rcrev").onclick=e=>{if(!RC)return;const d=e.target.closest("[data-del]");if(d){RC.items.splice(+d.dataset.del,1);showRC();return}
+ if(e.target.id==="rcadd"){RC.items.push({name:"",item:"",qty:1,unit:"יח",price:0,unitPrice:0});showRC();const ins=document.querySelectorAll('#rcitems [data-f="item"]');ins[ins.length-1].focus();return}
+ if(e.target.id==="rcno"){RC=null;showRC();return}
+ if(e.target.id==="rcok"){RC.store=$("rcs").value.trim()||RC.store;RC.date=$("rcd").value||RC.date;RC.items=RC.items.map(i=>({...i,item:String(i.item||"").trim()||i.name,qty:+i.qty||1,price:+i.price||0})).filter(i=>i.item&&i.price);
+  const ed=RC._edit,addX=!ed&&$("rcx")&&$("rcx").checked;delete RC._edit;if(!RC.total)RC.total=Math.round(RC.items.reduce((a,i)=>a+i.price,0)*100)/100;
+  S.rcp=S.rcp.filter(x=>x.id!==RC.id);S.rcp.push(RC);dbPut("rcp/"+RC.id,RC);
+  if(addX)addExp(meName(),RC.total,"קניות",RC.date,RC.store);RC=null;showRC();render();toast(ed?"הקבלה עודכנה":"הקבלה נשמרה")}};
 $("rcc").onchange=e=>{readReceipt(e.target.files);e.target.value=""};$("rcg").onchange=e=>{readReceipt(e.target.files);e.target.value=""};
 
 /* month closing with credit card statements */
