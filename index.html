@@ -319,6 +319,24 @@ svg.ch text{stroke:#fff}
 #fsv .ln{animation:ffade .5s both .15s}
 nav.fo #nav{background:rgba(6,22,48,.96)!important;box-shadow:0 0 0 1px rgba(65,209,255,.35),0 0 24px rgba(65,209,255,.2)!important}nav.fo #nav button{color:#7fa6c7!important}nav.fo #nav button.on{color:#41d1ff!important}
 nav.fo #nav .np{background:#06203f!important;color:#bff3ff!important;box-shadow:0 0 0 2px #41d1ff,0 0 18px rgba(65,209,255,.7),0 0 0 7px rgba(6,22,48,.96)!important}
+/* quick add: light HUD (white, clean, thin blue tech lines) 2026-12-15 */
+#qa .qab{background:rgba(20,38,59,.4)!important}
+#qa .qas{background:#fff!important;border:0!important;color:#14263b!important;box-shadow:0 -10px 40px rgba(20,38,59,.18),inset 0 2px 0 #41d1ff!important}
+#qa .qas::before{content:"";position:absolute;inset:10px 10px auto;height:16px;pointer-events:none;background:linear-gradient(#1b8dff,#1b8dff) top right/16px 2px no-repeat,linear-gradient(#1b8dff,#1b8dff) top right/2px 16px no-repeat,linear-gradient(#1b8dff,#1b8dff) top left/16px 2px no-repeat,linear-gradient(#1b8dff,#1b8dff) top left/2px 16px no-repeat;opacity:.55}
+#qa .qgr{background:#cfe3f7!important}
+#qa .qtop b{color:#14263b!important}#qa .qtop span{color:#5a7a99!important}
+#qa .qamt{color:#14263b!important}#qa .qamt small{color:#1b8dff}
+#qa .qsub{color:#8a9bb0!important}
+#qa .qsub button{background:#fff!important;color:#1b8dff!important;border:1px solid #bfe0ff!important}
+#qa .qcats button{background:#fff!important;color:#3d5670!important;border:1px solid #e3edf6!important}
+#qa .qcats button.on{background:#eef7ff!important;border-color:#1b8dff!important;color:#0b74d6!important;box-shadow:0 0 0 3px rgba(27,141,255,.1)!important}
+#qa .qkeys button{background:#f6f9fc!important;color:#14263b!important;border:1px solid #e8eff6!important;font-family:"Exo 2",Heebo,sans-serif}
+#qa .qkeys button:active{background:#e3f2ff!important;border-color:#8fcfff!important}
+#qa #qsave,#qa #qagain{background:linear-gradient(135deg,#3fb8ff,#1b8dff)!important;color:#fff!important;box-shadow:0 6px 16px rgba(27,141,255,.28)!important}#qa #qsave:disabled{opacity:.35;box-shadow:none!important}
+#qa .qmore button{background:#fff!important;color:#3d5670!important;border:1px solid #e3edf6!important}
+#qa .qck{width:70px;height:70px;margin:4px auto 6px;border-radius:50%;display:grid;place-items:center;color:#1b8dff!important;font-size:34px;border:2px solid #1b8dff;box-shadow:0 0 0 6px #eef7ff}
+#qa .qokt{color:#14263b!important}#qa .qoks{color:#5a6f86!important}#qa .qoks b,#qa .qoks .g{color:#0f9d63!important}
+#qa #qok .s{background:#fff!important;color:#14263b!important;border:1px solid #e3edf6!important;box-shadow:none!important}
 nav #nav .np span{transition:transform .2s;display:block}nav.fo #nav .np span{transform:rotate(45deg)}
 .lgb button .av{box-shadow:none!important}button:focus-visible{outline:2px solid #1b8dff;outline-offset:2px}
 </style></head><body><div id="ovl"></div><aside class="drw" id="drw" aria-label="תפריט"><div class="dh"><b>תפריט</b><button id="drx" aria-label="סגירת תפריט" data-i="close"></button></div><div id="drl"></div></aside><div id="bgf"></div><canvas id="bgc"></canvas><canvas id="cf"></canvas><div id="toast" role="status"></div><div id="lgn" hidden><div class="lgc"><div class="lgo"><svg viewBox="0 0 120 120" width="96" height="96" aria-hidden="true"><circle cx="60" cy="60" r="54" fill="none" stroke="#1b8dff" stroke-opacity=".3" stroke-dasharray="2 6"/><circle cx="60" cy="60" r="44" fill="none" stroke="url(#lgg)" stroke-width="7" stroke-linecap="round" stroke-dasharray="210 280" transform="rotate(-90 60 60)"/><defs><linearGradient id="lgg" x1="0" x2="1"><stop offset="0" stop-color="#8fe8ff"/><stop offset="1" stop-color="#1b8dff"/></linearGradient></defs><text x="60" y="68" text-anchor="middle" font-size="24" font-weight="700" fill="#1b8dff" font-family="Exo 2,Heebo,sans-serif">₪</text></svg></div><h1>התקציב שלנו</h1><div class="lgq">מי נכנס?</div><div class="lgb" id="lgb"></div><div class="m" id="lgh">כל מה שתרשמו יירשם על שם מי שנכנס. אפשר להחליף בכל רגע מהכפתור למעלה.</div></div></div>
