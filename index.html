@@ -304,16 +304,22 @@ svg.ch text{stroke:#fff}
 .ban{background:#fff;color:#14263b;border:0;border-inline-start:4px solid #e0465f;box-shadow:0 1px 2px rgba(20,38,59,.06),0 4px 16px rgba(20,38,59,.05);backdrop-filter:none;-webkit-backdrop-filter:none}
 /* quick add */
 .qab{background:rgba(20,38,59,.35)}
-#fab{position:fixed;inset:0;z-index:20}#fab[hidden]{display:none!important}.fbb{position:absolute;inset:0;background:rgba(20,38,59,.42);animation:ffade .2s}
+#fab{position:fixed;inset:0;z-index:20}#fab[hidden]{display:none!important}.fbb{position:absolute;inset:0;background:rgba(3,20,40,.8);animation:ffade .25s}
+#fsv{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
 @keyframes ffade{from{opacity:0}}
-#fab [data-f]{position:absolute;transform:translate(-50%,-50%);width:auto;min-height:0;padding:0;background:none!important;box-shadow:none!important;display:flex;flex-direction:column;align-items:center;gap:6px;animation:fpop .28s cubic-bezier(.2,1.4,.4,1) both}
-#fab [data-f]:nth-of-type(2){animation-delay:.04s}#fab [data-f]:nth-of-type(3){animation-delay:.08s}
-@keyframes fpop{from{opacity:0;transform:translate(-50%,-50%) translate(var(--dx),var(--dy)) scale(.3)}}
-#fab [data-f] i{font-style:normal;font-size:30px;width:72px;height:72px;border-radius:50%;display:grid;place-items:center;background:#e8f3ff;box-shadow:0 0 0 7px #fff,0 8px 24px rgba(20,38,59,.25)}
-#fab [data-f=rcp] i{background:#e6f7ef}#fab [data-f=cc] i{background:#f0ecff}
-#fab [data-f] span{background:#fff;color:#14263b;font:700 14px Heebo,sans-serif;padding:4px 14px;border-radius:99px;white-space:nowrap;margin-top:6px;box-shadow:0 2px 8px rgba(20,38,59,.15)}
-#fab [data-f]:active i{transform:scale(.94)}
-nav #nav .np span{transition:transform .2s;display:block}nav.fo #nav .np{background:#14263b!important;color:#fff!important}nav.fo #nav .np span{transform:rotate(45deg)}
+#fsv .fw{cursor:pointer;outline:0;animation:fpop .35s cubic-bezier(.2,1.3,.4,1) both;transform-box:view-box}
+#fsv .fw:nth-of-type(2){animation-delay:.05s}#fsv .fw:nth-of-type(3){animation-delay:.1s}
+@keyframes fpop{from{opacity:0;transform:scale(.4)}}
+#fsv .fw .wg{fill:url(#fgr);stroke:#41d1ff;stroke-opacity:.7;stroke-width:1.2;transition:fill-opacity .15s}
+#fsv .fw:hover .wg,#fsv .fw:focus-visible .wg,#fsv .fw:active .wg{fill-opacity:1;stroke-opacity:1;stroke-width:2}
+#fsv .fw .bt{fill:#041a36;stroke:#41d1ff;stroke-width:2}
+#fsv .fw:active .bt{fill:#0b3a6e}
+#fsv .spin{transform-box:view-box;animation:sp 14s linear infinite}#fsv .spin2{transform-box:view-box;animation:sp 9s linear infinite reverse}
+#fsv .lb{font:700 13px Heebo,sans-serif;fill:#e6f7ff}
+#fsv .ln{animation:ffade .5s both .15s}
+nav.fo #nav{background:rgba(6,22,48,.96)!important;box-shadow:0 0 0 1px rgba(65,209,255,.35),0 0 24px rgba(65,209,255,.2)!important}nav.fo #nav button{color:#7fa6c7!important}nav.fo #nav button.on{color:#41d1ff!important}
+nav.fo #nav .np{background:#06203f!important;color:#bff3ff!important;box-shadow:0 0 0 2px #41d1ff,0 0 18px rgba(65,209,255,.7),0 0 0 7px rgba(6,22,48,.96)!important}
+nav #nav .np span{transition:transform .2s;display:block}nav.fo #nav .np span{transform:rotate(45deg)}
 .lgb button .av{box-shadow:none!important}button:focus-visible{outline:2px solid #1b8dff;outline-offset:2px}
 </style></head><body><div id="ovl"></div><aside class="drw" id="drw" aria-label="תפריט"><div class="dh"><b>תפריט</b><button id="drx" aria-label="סגירת תפריט" data-i="close"></button></div><div id="drl"></div></aside><div id="bgf"></div><canvas id="bgc"></canvas><canvas id="cf"></canvas><div id="toast" role="status"></div><div id="lgn" hidden><div class="lgc"><div class="lgo"><svg viewBox="0 0 120 120" width="96" height="96" aria-hidden="true"><circle cx="60" cy="60" r="54" fill="none" stroke="#1b8dff" stroke-opacity=".3" stroke-dasharray="2 6"/><circle cx="60" cy="60" r="44" fill="none" stroke="url(#lgg)" stroke-width="7" stroke-linecap="round" stroke-dasharray="210 280" transform="rotate(-90 60 60)"/><defs><linearGradient id="lgg" x1="0" x2="1"><stop offset="0" stop-color="#8fe8ff"/><stop offset="1" stop-color="#1b8dff"/></linearGradient></defs><text x="60" y="68" text-anchor="middle" font-size="24" font-weight="700" fill="#1b8dff" font-family="Exo 2,Heebo,sans-serif">₪</text></svg></div><h1>התקציב שלנו</h1><div class="lgq">מי נכנס?</div><div class="lgb" id="lgb"></div><div class="m" id="lgh">כל מה שתרשמו יירשם על שם מי שנכנס. אפשר להחליף בכל רגע מהכפתור למעלה.</div></div></div>
 <header class="top"><div class="tl"><button class="mbtn" id="menu" aria-label="פתיחת תפריט" data-i="menu"></button><div><h1>התקציב שלנו</h1><div class="mo" id="mon"></div></div></div>
@@ -428,9 +434,9 @@ nav #nav .np span{transition:transform .2s;display:block}nav.fo #nav .np{backgro
 <div class="qcats" id="qcats"></div>
 <div class="qkeys" id="qkeys"></div>
 <button type="button" id="qsave" disabled>שמירה</button>
-<div class="qmore"><button type="button" data-q="det">✍️ עם הערה או תאריך</button><button type="button" data-q="rcp">🧾 קבלה</button><button type="button" data-q="cc">💳 פירוט אשראי</button><button type="button" data-q="inc">💰 הכנסה</button></div></div>
+<div class="qmore"><button type="button" data-q="det">✍️ עם הערה או תאריך</button><button type="button" data-q="inc">💰 הכנסה</button></div></div>
 <div id="qok" hidden><div class="qck">✓</div><div class="qokt" id="qokt"></div><div class="qoks" id="qoks"></div><button type="button" id="qagain">עוד הוצאה</button><button type="button" class="s" id="qundo">ביטול הרישום</button><button type="button" class="s" id="qclose">סגירה</button></div>
-</div></div><div id="fab" hidden><div class="fbb"></div><button type="button" data-f="exp"><i>✍️</i><span>הוצאה</span></button><button type="button" data-f="rcp"><i>🧾</i><span>צילום קבלה</span></button><button type="button" data-f="cc"><i>💳</i><span>פירוט אשראי</span></button></div>
+</div></div><div id="fab" hidden><div class="fbb"></div><svg id="fsv"></svg></div>
 <nav><div id="nav"><button class="on" data-t="0" data-i="home">בית</button><button type="button" class="np" data-t="add" aria-label="הוספה" aria-expanded="false"><span>+</span></button><button data-t="4" data-i="chart">ניתוח</button></div></nav>
 <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-app-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore-compat.js"></script>
@@ -775,10 +781,21 @@ document.addEventListener("visibilitychange",()=>{if(!document.hidden)newDay()})
 $("list").onclick=e=>{const a=e.target.closest("[data-d]");if(a){e.preventDefault();const d=a.dataset.d,o=S.exp.find(x=>String(x.id)===d);S.exp=S.exp.filter(x=>String(x.id)!==d);dbDelExp(d);render();toast("ההוצאה נמחקה",o&&(()=>{S.exp.push(o);dbPutExp(o);render()}))}};
 const goTab=t=>{document.querySelectorAll(".tab").forEach(s=>s.classList.toggle("on",s.id==="t"+t));[...$("nav").children].forEach(x=>x.classList.toggle("on",x.dataset.t==t));scrollTo(0,0)};
 const goPane=p=>{[...$("rail").children].forEach(x=>x.classList.toggle("on",x.dataset.p==p));document.querySelectorAll(".pp").forEach(x=>x.classList.toggle("on",x.id==="p"+p))};
-function openFab(){const r=document.querySelector("nav .np").getBoundingClientRect(),cx=r.left+r.width/2,cy=r.top+r.height/2,R=Math.min(155,innerWidth/2-55);document.querySelectorAll("#fab [data-f]").forEach((b,i)=>{const a=(325-i*55)*Math.PI/180,dx=R*Math.cos(a),dy=R*Math.sin(a);b.style.left=(cx+dx)+"px";b.style.top=(cy+dy)+"px";b.style.setProperty("--dx",(-dx)+"px");b.style.setProperty("--dy",(-dy)+"px")});$("fab").hidden=false;document.querySelector("nav").classList.add("fo");document.querySelector("nav .np").setAttribute("aria-expanded","true")}
+function openFab(){const np=document.querySelector("nav .np"),r=np.getBoundingClientRect(),X=r.left+r.width/2,Y=r.top+r.height/2,k=Math.min(1,(innerWidth/2-8)/200),W=innerWidth,H=innerHeight;
+ const P=(rr,a)=>[X+rr*k*Math.cos(a*Math.PI/180),Y+rr*k*Math.sin(a*Math.PI/180)],f=n=>n.toFixed(1);
+ const arc=(rr,a0,a1)=>{const [x0,y0]=P(rr,a0),[x1,y1]=P(rr,a1);return `M${f(x0)} ${f(y0)}A${f(rr*k)} ${f(rr*k)} 0 0 1 ${f(x1)} ${f(y1)}`};
+ const wedge=(r0,r1,a0,a1)=>{const [x0,y0]=P(r1,a0),[x1,y1]=P(r1,a1),[x2,y2]=P(r0,a1),[x3,y3]=P(r0,a0);return `M${f(x0)} ${f(y0)}A${f(r1*k)} ${f(r1*k)} 0 0 1 ${f(x1)} ${f(y1)}L${f(x2)} ${f(y2)}A${f(r0*k)} ${f(r0*k)} 0 0 0 ${f(x3)} ${f(y3)}Z`};
+ let tk="";for(let i=0;i<=36;i++){const a=180+5*i,[x0,y0]=P(186,a),[x1,y1]=P(i%6?192:200,a);tk+=`<line x1="${f(x0)}" y1="${f(y0)}" x2="${f(x1)}" y2="${f(y1)}"/>`}
+ const O=[["exp","הוצאה","plus"],["rcp","צילום קבלה","note"],["cc","פירוט אשראי","card"]],o=`${f(X)}px ${f(Y)}px`;
+ const B=O.map(([id,t,icn],i)=>{const a1=350-i*160/3,a0=a1-160/3,[x,y]=P(128,(a0+a1)/2),w=t.length*8+24,s=26*k/24;
+  return `<g class="fw" data-f="${id}" role="button" tabindex="0" aria-label="${t}" style="transform-origin:${o}"><path class="wg" d="${wedge(62,176,a0+1.5,a1-1.5)}"/><circle class="bt" cx="${f(x)}" cy="${f(y)}" r="${f(33*k)}" filter="url(#fgl)"/><circle cx="${f(x)}" cy="${f(y)}" r="${f(40*k)}" fill="none" stroke="#41d1ff" stroke-opacity=".45" stroke-dasharray="${i?"6 6":"40 12"}" class="${i%2?"spin2":"spin"}" style="transform-origin:${f(x)}px ${f(y)}px"/><g transform="translate(${f(x-13*k)} ${f(y-13*k)}) scale(${f(s)})"><path d="${ICO[icn]}" fill="none" stroke="#bff3ff" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/></g><rect x="${f(x-w/2)}" y="${f(y+48*k-15)}" width="${w}" height="22" rx="11" fill="#041a36" stroke="#41d1ff" stroke-opacity=".6"/><text class="lb" x="${f(x)}" y="${f(y+48*k+1)}" text-anchor="middle">${t}</text></g>`}).join("");
+ $("fsv").setAttribute("viewBox",`0 0 ${W} ${H}`);
+ $("fsv").innerHTML=`<defs><filter id="fgl" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="3" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter><radialGradient id="fgr" cx="${f(X)}" cy="${f(Y)}" r="${f(220*k)}" gradientUnits="userSpaceOnUse"><stop offset=".2" stop-color="#41d1ff" stop-opacity=".3"/><stop offset="1" stop-color="#0b2a55" stop-opacity=".25"/></radialGradient></defs>
+ <g class="ln"><g class="spin" style="transform-origin:${o}"><path d="${arc(204,180,360)}" fill="none" stroke="#41d1ff" stroke-opacity=".35" stroke-dasharray="2 6"/></g><g stroke="#41d1ff" stroke-opacity=".55">${tk}</g><path d="${arc(60,180,360)}" fill="none" stroke="#8fe8ff" stroke-width="2" filter="url(#fgl)"/></g>${B}`;
+ $("fab").hidden=false;document.querySelector("nav").classList.add("fo");np.setAttribute("aria-expanded","true");setTimeout(()=>{const g=$("fsv").querySelector(".fw");if(g&&document.activeElement===np)g.focus({preventScroll:true})},60)}
 function closeFab(){$("fab").hidden=true;document.querySelector("nav").classList.remove("fo");document.querySelector("nav .np").setAttribute("aria-expanded","false")}
 $("fab").onclick=e=>{const b=e.target.closest("[data-f]");closeFab();if(!b)return;const f=b.dataset.f;if(f==="exp")openQA();else if(f==="rcp")go(1,4);else go(1,6)};
-document.addEventListener("keydown",e=>{if(e.key==="Escape"&&!$("fab").hidden)closeFab()});
+document.addEventListener("keydown",e=>{if($("fab").hidden)return;if(e.key==="Escape")closeFab();else if((e.key==="Enter"||e.key===" ")&&e.target.closest&&e.target.closest("#fab [data-f]")){e.preventDefault();e.target.closest("[data-f]").dispatchEvent(new MouseEvent("click",{bubbles:true}))}});
 $("nav").onclick=e=>{const b=e.target.closest("button");if(!b)return;if(b.dataset.t==="add"){$("fab").hidden?openFab():closeFab();return}closeFab();if(b.dataset.t==="menu"){$("drw").classList.contains("on")?closeDrw():openDrw()}else goTab(b.dataset.t)};
 $("lmore").onclick=()=>{LALL=true;render()};
 $("rail").onclick=e=>{const b=e.target.closest("button");if(b)goPane(b.dataset.p)};
@@ -921,7 +938,7 @@ function graph(c,ds){
 
 /* side drawer */
 const MENU=[["ראשי",[["סקירה","home",()=>go(0)]]],
- ["רישום",[["הוצאה חדשה","plus",()=>go(1,0,null,"amt")],["ייבוא מוואטסאפ","note",()=>{$("wad").open=true;go(1,0,null,"wad")}],["הכנסה והגדרות","wallet",()=>go(1,1)],["הוצאות קבועות","pin",()=>go(1,2)],["הוצאות שנתיות","cal",()=>go(1,3)],["צילום קבלה","cam",()=>go(1,4)],["ניתוח פירוט אשראי","card",()=>go(1,6)],["סגירת חודש","check",()=>go(1,5)]]],
+ ["רישום",[["ייבוא מוואטסאפ","note",()=>{$("wad").open=true;go(1,0,null,"wad")}],["הכנסה והגדרות","wallet",()=>go(1,1)],["הוצאות קבועות","pin",()=>go(1,2)],["הוצאות שנתיות","cal",()=>go(1,3)],["סגירת חודש","check",()=>go(1,5)]]],
  ["ניתוח",[["מצב החודש","chart",()=>{setG(1);go(4,null,"m","gcard")}],["הוצאות לפי ימים","days",()=>{setG(2);go(4,null,"m","gcard")}],["עוגת הוצאות","pie",()=>go(4,null,"m","cath")],["סיכום שנתי","cal",()=>go(4,null,"y")],["השוואת מחירים","cart",()=>go(4,null,"p")]]],
  ["יעד והישגים",[["יעד ומשלוחים","target",()=>go(2)],["הישגים","medal",()=>go(3)]]],
  ...(window.BUD_SETUP?[["חיבורים ושיתוף",[["חיבור וואטסאפ","note",()=>{closeDrw();BUD_SETUP("wa")}],["חיבור AI לקבלות","cam",()=>{closeDrw();BUD_SETUP("ai")}],["שיתוף התקציב","wallet",()=>{closeDrw();BUD_SETUP("share")}]]]]:[])];
