@@ -372,6 +372,23 @@ nav #nav .np span{transition:transform .2s;display:block}nav.fo #nav .np span{tr
 #tbub::before{content:"";position:absolute;top:-8px;left:50%;width:16px;height:16px;background:#fff;transform:translateX(-50%) rotate(45deg);box-shadow:-1px -1px 0 rgba(27,141,255,.18);border-radius:3px}
 #tbub b{display:block;font-size:12.5px;color:#1b8dff;margin-bottom:3px}
 #tbub span{position:relative;display:block}
+
+/* barcode / QR scanner (2026-12-15) */
+.bcb{margin-top:10px;display:flex;align-items:center;justify-content:center;gap:8px}
+#bcs{position:fixed;inset:0;z-index:40;background:rgba(20,38,59,.45);display:flex;align-items:flex-end;justify-content:center}
+#bcs[hidden]{display:none!important}
+.bcc{background:#fff;width:min(480px,100%);border-radius:24px 24px 0 0;padding:14px 16px calc(18px + env(safe-area-inset-bottom,0px));box-shadow:0 -10px 40px rgba(20,38,59,.25);display:flex;flex-direction:column;gap:12px;animation:bcup .25s ease-out}
+@keyframes bcup{from{transform:translateY(40px);opacity:0}to{transform:none;opacity:1}}
+.bch{display:flex;align-items:center;justify-content:space-between;color:#14263b;font-size:17px}
+.bcx{width:38px!important;min-height:38px!important;height:38px;padding:0!important;border-radius:12px!important;background:#f3f6fa!important;color:#14263b!important;box-shadow:none!important;font-size:18px}
+.bcv{position:relative;aspect-ratio:4/3;border-radius:18px;overflow:hidden;background:#0d1b2a}
+.bcv video{width:100%;height:100%;object-fit:cover;display:block}
+.bcf{position:absolute;inset:16% 10%;border-radius:14px;box-shadow:0 0 0 999px rgba(13,27,42,.35);border:2px solid rgba(255,255,255,.9)}
+.bcl{position:absolute;left:12%;right:12%;top:50%;height:2px;background:#41d1ff;box-shadow:0 0 12px #41d1ff;animation:bcln 1.8s ease-in-out infinite}
+@keyframes bcln{0%,100%{transform:translateY(-55px)}50%{transform:translateY(55px)}}
+.bcm{color:#5a6b7e;font-size:14px;text-align:center}
+.bcr{display:flex;flex-direction:column;gap:10px;background:#f5f9fe;border:1px solid #e3ebf3;border-radius:14px;padding:12px;color:#14263b;font-size:14.5px}
+.bcr a.up{text-decoration:none;text-align:center}
 </style></head><body><div id="ovl"></div><aside class="drw" id="drw" aria-label="תפריט"><div class="dh"><b>תפריט</b><button id="drx" aria-label="סגירת תפריט" data-i="close"></button></div><div id="drl"></div></aside><div id="bgf"></div><canvas id="bgc"></canvas><canvas id="cf"></canvas><div id="toast" role="status"></div><div id="lgn" hidden><div class="lgc"><div class="lgo"><svg viewBox="0 0 120 120" width="96" height="96" aria-hidden="true"><circle cx="60" cy="60" r="54" fill="none" stroke="#1b8dff" stroke-opacity=".3" stroke-dasharray="2 6"/><circle cx="60" cy="60" r="44" fill="none" stroke="url(#lgg)" stroke-width="7" stroke-linecap="round" stroke-dasharray="210 280" transform="rotate(-90 60 60)"/><defs><linearGradient id="lgg" x1="0" x2="1"><stop offset="0" stop-color="#8fe8ff"/><stop offset="1" stop-color="#1b8dff"/></linearGradient></defs><text x="60" y="68" text-anchor="middle" font-size="24" font-weight="700" fill="#1b8dff" font-family="Exo 2,Heebo,sans-serif">₪</text></svg></div><h1>התקציב שלנו</h1><div class="lgq">מי נכנס?</div><div class="lgb" id="lgb"></div><div class="m" id="lgh">כל מה שתרשמו יירשם על שם מי שנכנס. אפשר להחליף בכל רגע מהכפתור למעלה.</div></div></div>
 <header class="top"><div class="tl"><button class="mbtn" id="menu" aria-label="פתיחת תפריט" data-i="menu"></button><div><h1>התקציב שלנו</h1><div class="mo" id="mon"></div></div></div>
 <div class="pills"><button type="button" class="pill pme" id="pme" aria-label="החלפת משתמש"></button><span class="pill" id="pst"></span><span class="pill" id="plv"></span><span class="pill" id="pbc"></span></div></header>
@@ -430,7 +447,7 @@ nav #nav .np span{transition:transform .2s;display:block}nav.fo #nav .np span{tr
  <div class="pp" id="p4">
   <div class="card"><h2>צילום קבלה</h2>
   <div class="m" style="margin-bottom:12px">צלמו קבלה מהסופר. ה-AI יקרא ממנה את הרשת, המוצרים והמחירים, וכך תוכלו להשוות סופרים בלשונית ניתוח ← מחירים. בקבלה ארוכה אפשר לבחור כמה תמונות.</div>
-  <div id="rcin"><div class="row"><div><label class="up" for="rcc">צילום עכשיו</label><input id="rcc" type="file" accept="image/*" capture="environment" hidden></div><div><label class="up s" for="rcg">בחירה מהגלריה</label><input id="rcg" type="file" accept="image/*" multiple hidden></div></div></div>
+  <div id="rcin"><div class="row"><div><label class="up" for="rcc">צילום עכשיו</label><input id="rcc" type="file" accept="image/*" capture="environment" hidden></div><div><label class="up s" for="rcg">בחירה מהגלריה</label><input id="rcg" type="file" accept="image/*" multiple hidden></div></div><button type="button" class="s bcb" id="rcb"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 7V5a1 1 0 0 1 1-1h2M17 4h2a1 1 0 0 1 1 1v2M20 17v2a1 1 0 0 1-1 1h-2M7 20H5a1 1 0 0 1-1-1v-2M7 8v8M10 8v8M13 8v8M16 8v8"/></svg>סריקת ברקוד או QR מהקבלה</button></div>
   <div id="rcst" class="m" style="margin-top:12px"></div><div id="rcrev"></div></div>
   <div class="card"><h2>קבלות שנשמרו</h2><div id="rcl"></div></div>
  </div>
@@ -489,6 +506,7 @@ nav #nav .np span{transition:transform .2s;display:block}nav.fo #nav .np span{tr
 <div class="qmore"><button type="button" data-q="det">✍️ עם הערה או תאריך</button><button type="button" data-q="inc">💰 הכנסה</button></div></div>
 <div id="qok" hidden><div class="qck">✓</div><div class="qokt" id="qokt"></div><div class="qoks" id="qoks"></div><button type="button" id="qagain">עוד הוצאה</button><button type="button" class="s" id="qundo">ביטול הרישום</button><button type="button" class="s" id="qclose">סגירה</button></div>
 </div></div><div id="fab" hidden><div class="fbb"></div><svg id="fsv"></svg></div>
+<div id="bcs" role="dialog" aria-modal="true" aria-label="סריקת ברקוד" hidden><div class="bcc"><div class="bch"><b>סריקת ברקוד / QR</b><button type="button" class="bcx" id="bcx" aria-label="סגירה">✕</button></div><div class="bcv"><video id="bcvid" playsinline muted></video><i class="bcf"></i><i class="bcl"></i></div><div class="bcm" id="bcm">כוונו את המצלמה לברקוד או ל-QR שבתחתית הקבלה</div><label class="up s" for="bci">סריקה מתמונה</label><input id="bci" type="file" accept="image/*" hidden></div></div>
 <nav><div id="nav"><button class="on" data-t="0" data-i="home">בית</button><button type="button" class="np" data-t="add" aria-label="הוספה" aria-expanded="false"><span>+</span></button><button data-t="4" data-i="chart">ניתוח</button></div></nav>
 <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-app-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore-compat.js"></script>
@@ -510,12 +528,13 @@ nav #nav .np span{transition:transform .2s;display:block}nav.fo #nav .np span{tr
   async function json(input,opts){opts=opts||{};var parts=[{text:String(input)+"\n\nהחזר JSON תקין בלבד."}];
    for(var i=0;i<(opts.images||[]).length;i++){var b=opts.images[i];parts.push({inline_data:{mime_type:b.type||"image/jpeg",data:await b64(b)}})}
    var m=opts.modelTier==="quick"?quick:model,r;
-   try{r=await fetch("https://generativelanguage.googleapis.com/v1beta/models/"+m+":generateContent?key="+encodeURIComponent(c.gk),{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({contents:[{role:"user",parts:parts}],generationConfig:{responseMimeType:"application/json",temperature:0}})})}catch(e){throw{code:"network"}}
+   try{r=await fetch("https://generativelanguage.googleapis.com/v1beta/models/"+m+":generateContent?key="+encodeURIComponent(c.gk),{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify(Object.assign({contents:[{role:"user",parts:parts}],generationConfig:{responseMimeType:"application/json",temperature:0}},opts.url?{tools:[{url_context:{}}]}:{}))})}catch(e){throw{code:"network"}}
    if(r.status===429)throw{code:"rate_limited"};if(!r.ok)throw{code:"api_"+r.status};
    var j=await r.json(),t=j&&j.candidates&&j.candidates[0]&&j.candidates[0].content&&(j.candidates[0].content.parts||[]).map(function(x){return x.text||""}).join("");
+   if(opts.url){var um=j&&j.candidates&&j.candidates[0]&&(j.candidates[0].urlContextMetadata||j.candidates[0].url_context_metadata),ok=um&&(um.urlMetadata||um.url_metadata||[]).some(function(x){return /SUCCESS/.test(x.urlRetrievalStatus||x.url_retrieval_status||"")});if(!ok)throw{code:"url_failed"}}
    if(!t){throw{code:(j&&j.promptFeedback&&j.promptFeedback.blockReason)?"refused":"invalid_json"}}
    t=t.trim().replace(/^```(?:json)?\s*/,"").replace(/```$/,"");try{return JSON.parse(t)}catch(e){throw{code:"invalid_json"}}}
-  return Object.freeze({json:json,limits:function(){return Promise.resolve({images:{maxCount:5}})}})})}).catch(function(){return null});return smP}
+  return Object.freeze({json:json,limits:function(){return Promise.resolve({images:{maxCount:5},url:true})}})})}).catch(function(){return null});return smP}
  /* WhatsApp pull via Whapi (token in Firestore doc ai/wa {token}); mimics the Pluggzy get_messages shape the app expects.
     Message ids become "t<unix seconds>" so the hourly task and the site write the same doc (exp/wa_t<sec>). Throttled to save the free quota. */
  var mcpP=null,WA_FG=45*1000,waOpen=true; /* WhatsApp check only on open / return to app (saves Whapi calls) */
@@ -1030,18 +1049,51 @@ function renderRcp(){
 $("rcl").onclick=e=>{const a=e.target.closest("[data-r]");if(a){e.preventDefault();const o=S.rcp.find(x=>x.id===a.dataset.r);S.rcp=S.rcp.filter(x=>x.id!==a.dataset.r);dbDel("rcp/"+a.dataset.r);render();toast("הקבלה נמחקה",o&&(()=>{S.rcp.push(o);dbPut("rcp/"+o.id,o);render()}))}};
 const busy=t=>`<div class="busy"><span class="spin"></span><span>${esc(t)}</span></div>`;
 const errText=e=>({not_granted:"אין גישה ל-AI כרגע. נסו שוב מאוחר יותר.",rate_limited:"הגעתם למגבלת השימוש כרגע. נסו שוב מאוחר יותר.",image_rejected:"התמונה לא נקראה. נסו צילום חד יותר.",invalid_json:"ה-AI לא הצליח לקרוא את הקובץ. נסו שוב או צילום ברור יותר.",refused:"ה-AI לא יכול לעבד את הקובץ הזה.",images_unavailable:"שליחת תמונות לא זמינה בתצוגה הזו."}[e&&e.code]||"משהו השתבש. נסו שוב.");
+const RCQ=what=>`${what} מחנות בישראל (בדרך כלל סופרמרקט). קרא את כל שורות המוצרים.
+החזר רק JSON בצורה הזו:
+{"store":"שם הרשת המוכר, למשל שופרסל, רמי לוי, ויקטורי, יוחננוף, אושר עד","branch":"שם הסניף או ריק","date":"YYYY-MM-DD או ריק","total":סכום לתשלום,"items":[{"name":"שם השורה כפי שמופיע","item":"שם מוצר כללי ומנורמל בעברית שאפשר להשוות בין רשתות, למשל עגבניות, מלפפונים, חזה עוף, חלב 3% 1 ליטר, ביצים L 12","qty":כמות או משקל,"unit":"קג או יח","price":סכום השורה אחרי הנחה,"unitPrice":מחיר לק״ג או ליחידה}]}
+אם יש הנחה בשורה נפרדת, הפחת אותה מהמוצר שאליו היא שייכת. כל המספרים כמספרים, לא כמחרוזות.`;
+function rcFrom(r){if(!r||!Array.isArray(r.items))throw{code:"invalid_json"};return {id:uid(),store:String(r.store||"לא ידוע").trim(),branch:String(r.branch||"").trim(),date:/^\d{4}-\d{2}-\d{2}$/.test(r.date||"")?r.date:TD,total:+r.total||0,items:r.items.map(it=>({name:String(it.name||""),item:String(it.item||it.name||""),qty:+it.qty||1,unit:it.unit==="קג"?"קג":"יח",price:+it.price||0,unitPrice:+it.unitPrice||0})).filter(it=>it.item&&it.price),at:TD,by:meName()};
+  }
 async function readReceipt(files){
  if(!SMP||!LIM||!LIM.images){$("rcst").textContent="צילום קבלות עוד לא הופעל באתר.";return}
  const fs=[...files].slice(0,LIM.images.maxCount||5);if(!fs.length)return;
  $("rcst").innerHTML=busy("ה-AI קורא את הקבלה. זה לוקח בערך חצי דקה...");$("rcrev").innerHTML="";
- try{const r=await SMP.json(`אלו ${fs.length>1?fs.length+" תמונות של אותה קבלה":"תמונה של קבלה"} מחנות בישראל (בדרך כלל סופרמרקט). קרא את כל שורות המוצרים.
-החזר רק JSON בצורה הזו:
-{"store":"שם הרשת המוכר, למשל שופרסל, רמי לוי, ויקטורי, יוחננוף, אושר עד","branch":"שם הסניף או ריק","date":"YYYY-MM-DD או ריק","total":סכום לתשלום,"items":[{"name":"שם השורה כפי שמופיע","item":"שם מוצר כללי ומנורמל בעברית שאפשר להשוות בין רשתות, למשל עגבניות, מלפפונים, חזה עוף, חלב 3% 1 ליטר, ביצים L 12","qty":כמות או משקל,"unit":"קג או יח","price":סכום השורה אחרי הנחה,"unitPrice":מחיר לק״ג או ליחידה}]}
-אם יש הנחה בשורה נפרדת, הפחת אותה מהמוצר שאליו היא שייכת. כל המספרים כמספרים, לא כמחרוזות.`,{images:fs});
-  if(!r||!Array.isArray(r.items))throw{code:"invalid_json"};
-  RC={id:uid(),store:String(r.store||"לא ידוע").trim(),branch:String(r.branch||"").trim(),date:/^\d{4}-\d{2}-\d{2}$/.test(r.date||"")?r.date:TD,total:+r.total||0,items:r.items.map(it=>({name:String(it.name||""),item:String(it.item||it.name||""),qty:+it.qty||1,unit:it.unit==="קג"?"קג":"יח",price:+it.price||0,unitPrice:+it.unitPrice||0})).filter(it=>it.item&&it.price),at:TD,by:meName()};
+ try{const r=await SMP.json(RCQ(fs.length>1?"אלו "+fs.length+" תמונות של אותה קבלה":"זו תמונה של קבלה"),{images:fs});
+  RC=rcFrom(r);
   $("rcst").textContent="";showRC()}catch(e){$("rcst").textContent=errText(e)}
 }
+/* barcode / QR on receipts (2026-12-15) */
+let BC=null;
+function bcClose(){const v=$("bcvid");if(BC){BC.on=false;clearTimeout(BC.t);if(BC.st)BC.st.getTracks().forEach(t=>t.stop())}BC=null;v.srcObject=null;$("bcs").hidden=true}
+function bcLib(){if(window.ZXing)return Promise.resolve(window.ZXing);return new Promise((ok,no)=>{const sc=document.createElement("script");sc.src="zxing.min.js";sc.onload=()=>window.ZXing?ok(window.ZXing):no();sc.onerror=no;document.head.appendChild(sc)})}
+async function bcDecoder(){
+ if("BarcodeDetector" in window){try{const f=await BarcodeDetector.getSupportedFormats();if(f.includes("qr_code")){const d=new BarcodeDetector({formats:f});return async src=>{const r=await d.detect(src);return r[0]?r[0].rawValue:null}}}catch(e){}}
+ const Z=await bcLib(),h=new Map(),rd=new Z.MultiFormatReader(),F=Z.BarcodeFormat;h.set(Z.DecodeHintType.POSSIBLE_FORMATS,[F.QR_CODE,F.CODE_128,F.EAN_13,F.EAN_8,F.CODE_39,F.ITF,F.DATA_MATRIX,F.PDF_417,F.UPC_A]);h.set(Z.DecodeHintType.TRY_HARDER,true);rd.setHints(h);
+ const cv=document.createElement("canvas"),cx=cv.getContext("2d",{willReadFrequently:true});
+ return async src=>{const w=src.videoWidth||src.naturalWidth||src.width,hh=src.videoHeight||src.naturalHeight||src.height;if(!w||!hh)return null;const k=Math.min(1,1600/Math.max(w,hh));cv.width=Math.round(w*k);cv.height=Math.round(hh*k);cx.drawImage(src,0,0,cv.width,cv.height);
+  try{return rd.decode(new Z.BinaryBitmap(new Z.HybridBinarizer(new Z.HTMLCanvasElementLuminanceSource(cv)))).getText()}catch(e){return null}finally{rd.reset()}}}
+async function bcOpen(){$("bcs").hidden=false;$("bcm").textContent="פותח מצלמה...";BC={on:true};const me=BC;
+ let dec;try{dec=await bcDecoder()}catch(e){$("bcm").textContent="לא הצלחתי לטעון את סורק הברקודים. בדקו חיבור לאינטרנט ונסו שוב.";return}
+ if(!me.on)return;me.dec=dec;
+ if(!navigator.mediaDevices||!navigator.mediaDevices.getUserMedia){$("bcm").textContent="המצלמה לא זמינה כאן. אפשר לסרוק מתמונה.";return}
+ try{me.st=await navigator.mediaDevices.getUserMedia({video:{facingMode:{ideal:"environment"},width:{ideal:1280},height:{ideal:720}},audio:false})}catch(e){$("bcm").textContent="אין גישה למצלמה. אשרו גישה בהגדרות הדפדפן, או סרקו מתמונה.";return}
+ if(!me.on){me.st.getTracks().forEach(t=>t.stop());return}
+ const v=$("bcvid");v.srcObject=me.st;try{await v.play()}catch(e){}$("bcm").textContent="כוונו את המצלמה לברקוד או ל-QR שבתחתית הקבלה";
+ const tick=async()=>{if(!me.on)return;let t=null;try{if(v.readyState>=2)t=await dec(v)}catch(e){}if(!me.on)return;if(t){bcGot(t);return}me.t=setTimeout(tick,220)};tick()}
+async function bcImg(f){if(!f)return;$("bcm").textContent="קורא את התמונה...";try{const dec=BC&&BC.dec||await bcDecoder(),im=new Image(),u=URL.createObjectURL(f);im.src=u;await im.decode();let t=await dec(im);URL.revokeObjectURL(u);if(t)bcGot(t);else $("bcm").textContent="לא נמצא ברקוד בתמונה. נסו תמונה חדה וקרובה יותר."}catch(e){$("bcm").textContent="לא הצלחתי לקרוא את התמונה."}}
+function bcGot(t){t=String(t).trim();try{navigator.vibrate&&navigator.vibrate(60)}catch(e){}bcClose();$("rcrev").innerHTML="";
+ if(/^https?:\/\//i.test(t)){const u=esc(t);
+  if(!SMP||!LIM||!LIM.url){$("rcst").innerHTML=`<div class="bcr">נמצא קישור לקבלה דיגיטלית.<a class="up s" href="${u}" target="_blank" rel="noopener">פתיחת הקבלה</a><div class="m">אפשר לצלם מסך של הקבלה ולהעלות אותו כאן מהגלריה.</div></div>`;return}
+  readReceiptUrl(t);return}
+ $("rcst").innerHTML=`<div class="bcr"><div>נסרק הקוד <b dir="ltr">${esc(t.slice(0,60))}</b></div><div class="m">זה מספר עסקה של הקופה, ואין בו את המוצרים והמחירים. כדי לשמור את הקבלה, צלמו אותה עצמה.</div><label class="up" for="rcc">צילום הקבלה</label></div>`}
+async function readReceiptUrl(u){const ue=esc(u);
+ $("rcst").innerHTML=busy("נמצאה קבלה דיגיטלית. קורא אותה מהקישור, זה לוקח בערך חצי דקה...");
+ try{const r=await SMP.json(RCQ("זו קבלה דיגיטלית בכתובת "+u+" . פתח את הכתובת וקרא את הקבלה. זו קבלה"),{url:u});RC=rcFrom(r);if(!RC.items.length&&!RC.total)throw{code:"invalid_json"};$("rcst").innerHTML=`<div class="m">נקרא מהקבלה הדיגיטלית · <a href="${ue}" target="_blank" rel="noopener">פתיחת המקור</a></div>`;showRC()}
+ catch(e){$("rcst").innerHTML=`<div class="bcr">לא הצלחתי לקרוא את הקבלה מהקישור.<a class="up s" href="${ue}" target="_blank" rel="noopener">פתיחת הקבלה</a><div class="m">פתחו אותה, צלמו מסך והעלו כאן מהגלריה.</div></div>`}}
+$("rcb").onclick=bcOpen;$("bcx").onclick=bcClose;$("bcs").onclick=e=>{if(e.target.id==="bcs")bcClose()};$("bci").onchange=e=>{bcImg(e.target.files[0]);e.target.value=""};
+document.addEventListener("keydown",e=>{if(e.key==="Escape"&&!$("bcs").hidden)bcClose()});
+document.addEventListener("visibilitychange",()=>{if(document.hidden&&BC)bcClose()});
 function showRC(){if(!RC){$("rcrev").innerHTML="";return}
  const sum=RC.items.reduce((a,i)=>a+i.price,0),off=Math.abs(sum-RC.total)>1;
  $("rcrev").innerHTML=`<div class="pair" style="margin-top:12px"><div class="row"><div><label for="rcs">רשת</label><input id="rcs" value="${esc(RC.store)}"></div><div><label for="rcd">תאריך</label><input id="rcd" type="date" value="${esc(RC.date)}"></div></div>
