@@ -254,7 +254,58 @@ nav #nav button{color:#8a9bb0!important;background:none!important;box-shadow:non
 nav #nav .np{box-shadow:0 8px 22px rgba(27,141,255,.4),0 0 0 6px #fff!important}
 .hmc h3{color:#1b8dff!important}.hst .g{color:#0f9d63!important}
 #t0 .ovt h2{color:#14263b}.ovt .sb{color:#6b7f95}
-</style></head><body><div id="ovl"></div><aside class="drw" id="drw" aria-label="תפריט"><div class="dh"><b>תפריט</b><button id="drx" aria-label="סגירת תפריט" data-i="close"></button></div><div id="drl"></div></aside><div id="bgf"></div><canvas id="bgc"></canvas><canvas id="cf"></canvas><div id="toast" role="status"></div><div id="lgn" hidden><div class="lgc"><div class="lgo"><svg viewBox="0 0 120 120" width="96" height="96" aria-hidden="true"><circle cx="60" cy="60" r="54" fill="none" stroke="#41d1ff" stroke-opacity=".35" stroke-dasharray="2 6"/><circle cx="60" cy="60" r="44" fill="none" stroke="url(#lgg)" stroke-width="7" stroke-linecap="round" stroke-dasharray="210 280" transform="rotate(-90 60 60)"/><defs><linearGradient id="lgg" x1="0" x2="1"><stop offset="0" stop-color="#fff"/><stop offset="1" stop-color="#41d1ff"/></linearGradient></defs><text x="60" y="68" text-anchor="middle" font-size="24" font-weight="700" fill="#fff" font-family="Exo 2,Heebo,sans-serif">₪</text></svg></div><h1>התקציב שלנו</h1><div class="lgq">מי נכנס?</div><div class="lgb" id="lgb"></div><div class="m" id="lgh">כל מה שתרשמו יירשם על שם מי שנכנס. אפשר להחליף בכל רגע מהכפתור למעלה.</div></div></div>
+
+/* theme: clean light across the whole app (2026-12-15) */
+:root{--page1:#f5f7fa!important;--page2:#f5f7fa!important;--ink2:#14263b!important;--acc:#1b8dff!important;--acc2:#0b74d6!important;--red:#e0465f!important;--redbg:#fdecef!important;--on:#fff!important}
+html{background:#f5f7fa}
+option{background:#fff;color:#14263b}
+button,.up{background:linear-gradient(135deg,#3fb8ff,#1b8dff);color:#fff;box-shadow:0 4px 12px rgba(27,141,255,.22)}
+button:hover,.up:hover{box-shadow:0 6px 16px rgba(27,141,255,.3)}
+button.s,.up.s{background:#f3f6fa;color:#14263b;border:1px solid #e6edf4;box-shadow:none}button.s:hover,.up.s:hover{border-color:#1b8dff;box-shadow:none}
+input:focus,select:focus,textarea:focus{border-color:#1b8dff!important;box-shadow:0 0 0 3px rgba(27,141,255,.14)!important}
+.huge,.need{text-shadow:none}.need{color:#1b8dff}
+.pill{background:#fff;border:1px solid #e6edf4;box-shadow:none;backdrop-filter:none;-webkit-backdrop-filter:none}
+.stage{box-shadow:none;color:#0b74d6;border-color:#bfe0ff;background:#eef7ff}
+.bar{background:#e9eef4}.bar i,.bar.gold i,.bar.red i{box-shadow:none}
+.dot,.sw,.ovt .dt8{box-shadow:none}
+.tag{background:#f0f4f8;color:#5a6f86}.tag.ok{background:#e3f4fd;color:#0b74d6}
+.chx span.best{box-shadow:none}
+.kpi.mint{background:#e8f6fd!important}
+.lgr:hover,.lgr.act{background:#f3f6fa}
+.ovc .st.ok{background:#e3f7ee;color:#0f8a57}.ovc .st.mid{background:#fff4d6;color:#9a6400}
+.qck{color:#0f9d63}
+.pme .av{color:#fff}
+.chh .md,.bd .md{box-shadow:none}
+.chd .ok{box-shadow:none}
+svg.ch text{stroke:#fff}
+.pw svg,.ovc svg{filter:none}
+/* segmented tabs */
+.seg{background:#e9eef4;border:0;backdrop-filter:none;-webkit-backdrop-filter:none;box-shadow:none}
+.seg button{color:#5a6f86;background:none}
+.seg button.on{background:#fff;color:#1b8dff;box-shadow:0 1px 3px rgba(20,38,59,.12)}
+/* side menu */
+#ovl{background:rgba(20,38,59,.35);backdrop-filter:none;-webkit-backdrop-filter:none}
+.drw{background:#fff;border-left:0;box-shadow:-8px 0 30px rgba(20,38,59,.15);backdrop-filter:none;-webkit-backdrop-filter:none;color:#14263b}
+.drw .dh{padding:4px 6px 10px;border-bottom:1px solid #eef2f6}.drw .dh b{color:#14263b;font-size:20px}
+.drw .dh button{background:#f3f6fa;color:#14263b;border:0}
+.drw h4{color:#6b7f95;font-weight:600;font-size:12.5px;margin:16px 10px 4px}
+.drw .di{color:#14263b;font-weight:500}.drw .di svg{color:#1b8dff}
+.drw .di:hover,.drw .di.on{background:#eef6fd;box-shadow:none}
+/* login */
+#lgn{background:rgba(245,247,250,.92);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px)}
+.lgc{background:#fff;color:#14263b;border:0;box-shadow:0 4px 24px rgba(20,38,59,.1)}
+.lgq{color:#5a6f86}.lgc .m{color:#6b7f95}.lgo svg{filter:none}
+.lgb button{background:#f3f6fa;color:#14263b;border:1px solid #e6edf4}
+.lgb button:hover,.lgb button:focus-visible{background:#eef6fd;border-color:#1b8dff}
+.lgb .av{box-shadow:none}
+/* toast and banners */
+#toast{background:#14263b;color:#fff;border:0;box-shadow:0 6px 20px rgba(20,38,59,.25)}
+#toast .tu{background:#fff;color:#14263b;box-shadow:none}
+.ban{background:#fff;color:#14263b;border:0;border-inline-start:4px solid #e0465f;box-shadow:0 1px 2px rgba(20,38,59,.06),0 4px 16px rgba(20,38,59,.05);backdrop-filter:none;-webkit-backdrop-filter:none}
+/* quick add */
+.qab{background:rgba(20,38,59,.35)}
+.lgb button .av{box-shadow:none!important}button:focus-visible{outline:2px solid #1b8dff;outline-offset:2px}
+</style></head><body><div id="ovl"></div><aside class="drw" id="drw" aria-label="תפריט"><div class="dh"><b>תפריט</b><button id="drx" aria-label="סגירת תפריט" data-i="close"></button></div><div id="drl"></div></aside><div id="bgf"></div><canvas id="bgc"></canvas><canvas id="cf"></canvas><div id="toast" role="status"></div><div id="lgn" hidden><div class="lgc"><div class="lgo"><svg viewBox="0 0 120 120" width="96" height="96" aria-hidden="true"><circle cx="60" cy="60" r="54" fill="none" stroke="#1b8dff" stroke-opacity=".3" stroke-dasharray="2 6"/><circle cx="60" cy="60" r="44" fill="none" stroke="url(#lgg)" stroke-width="7" stroke-linecap="round" stroke-dasharray="210 280" transform="rotate(-90 60 60)"/><defs><linearGradient id="lgg" x1="0" x2="1"><stop offset="0" stop-color="#8fe8ff"/><stop offset="1" stop-color="#1b8dff"/></linearGradient></defs><text x="60" y="68" text-anchor="middle" font-size="24" font-weight="700" fill="#1b8dff" font-family="Exo 2,Heebo,sans-serif">₪</text></svg></div><h1>התקציב שלנו</h1><div class="lgq">מי נכנס?</div><div class="lgb" id="lgb"></div><div class="m" id="lgh">כל מה שתרשמו יירשם על שם מי שנכנס. אפשר להחליף בכל רגע מהכפתור למעלה.</div></div></div>
 <header class="top"><div class="tl"><button class="mbtn" id="menu" aria-label="פתיחת תפריט" data-i="menu"></button><div><h1>התקציב שלנו</h1><div class="mo" id="mon"></div></div></div>
 <div class="pills"><button type="button" class="pill pme" id="pme" aria-label="החלפת משתמש"></button><span class="pill" id="pst"></span><span class="pill" id="plv"></span><span class="pill" id="pbc"></span></div></header>
 <main>
@@ -456,7 +507,13 @@ nav #nav .np{box-shadow:0 8px 22px rgba(27,141,255,.4),0 0 0 6px #fff!important}
 #bset section{border-top:1px solid rgba(150,210,255,.22);padding:12px 0 6px}#bset h3{margin:0 0 6px;font-size:16px;color:#8fe8ff}#bset p,#bset ol{margin:0 0 10px;font-size:14px;line-height:1.5;color:#cfe3f7}#bset ol{padding-inline-start:20px}#bset a{color:#8fe8ff}
 #bset input,#bset select{width:100%;box-sizing:border-box;font:500 15px Heebo,sans-serif;padding:11px 12px;border-radius:12px;border:1px solid rgba(150,210,255,.3);background:rgba(255,255,255,.08);color:#fff;margin-bottom:8px}#bset select option{color:#0b2747}
 #bset button:not(.bsx),#bset .bsr a{display:inline-block;font:700 15px Heebo,sans-serif;padding:11px 16px;border-radius:12px;border:0;background:linear-gradient(135deg,#8fe8ff,#41d1ff 60%,#1b8dff);color:#032449;text-decoration:none;margin:0 0 8px 6px;cursor:pointer}
-#bset .bsr a{background:rgba(255,255,255,.1);color:#fff;border:1px solid rgba(150,210,255,.3)}#bset .bsl{direction:ltr;text-align:left;font:500 12.5px monospace;background:rgba(0,0,0,.25);border-radius:10px;padding:10px;word-break:break-all;margin-bottom:10px;color:#cfe8ff}#bset .bss{font-size:13.5px;color:#a9c9ec;min-height:18px}#bset .bsm{font-size:13px;opacity:.85}</style>
+#bset .bsr a{background:rgba(255,255,255,.1);color:#fff;border:1px solid rgba(150,210,255,.3)}#bset .bsl{direction:ltr;text-align:left;font:500 12.5px monospace;background:rgba(0,0,0,.25);border-radius:10px;padding:10px;word-break:break-all;margin-bottom:10px;color:#cfe8ff}#bset .bss{font-size:13.5px;color:#a9c9ec;min-height:18px}#bset .bsm{font-size:13px;opacity:.85}
+#bset{background:rgba(20,38,59,.35)}#bset .bsc{background:#fff;border:0;color:#14263b;box-shadow:0 -8px 30px rgba(20,38,59,.15)}#bset .bsh{background:#fff}#bset .bsh b{color:#14263b}
+#bset .bsx{background:#f3f6fa;border:0;color:#14263b;box-shadow:none;width:40px;min-height:0;padding:0}#bset section{border-top:1px solid #eef2f6}#bset h3{color:#1b8dff}#bset p,#bset ol{color:#3d5670}#bset a{color:#1b8dff}
+#bset input,#bset select{background:#f3f6fa;border:1px solid #e6edf4;color:#14263b;height:auto}#bset input::placeholder{color:#8a9bb0}
+#bset button:not(.bsx){background:linear-gradient(135deg,#3fb8ff,#1b8dff);color:#fff;box-shadow:0 4px 12px rgba(27,141,255,.22);width:auto;min-height:0}
+#bset .bsr a{background:#f3f6fa;color:#14263b;border:1px solid #e6edf4}#bset .bsl{background:#f3f6fa;color:#3d5670;border:1px solid #e6edf4}#bset .bss{color:#5a6f86}#bset .bsm{color:#5a6f86;opacity:1}
+#nokey{background:#f5f7fa;color:#14263b}#nokey button{background:linear-gradient(135deg,#3fb8ff,#1b8dff);color:#fff;box-shadow:0 4px 14px rgba(27,141,255,.25)}#nokey small{color:#5a6f86;opacity:1}</style>
 <script>
 {
 const ICO={home:"M3 11l9-7 9 7v9h-6v-6H9v6H3z",plus:"M12 5v14M5 12h14",chart:"M3 20h18M6 20v-6M11 20V8M16 20v-9M21 20V4",target:"M12 3a9 9 0 1 0 0 18 9 9 0 1 0 0-18M12 8a4 4 0 1 0 0 8 4 4 0 1 0 0-8M12 11.5v1",medal:"M8 3l3 6M16 3l-3 6M12 9a6 6 0 1 0 0 12 6 6 0 1 0 0-12",note:"M6 3h9l3 3v15H6zM9 10h6M9 14h6M9 18h4",wallet:"M3 7h18v13H3zM3 7l13-4v4M16 13h2",pin:"M12 21s-6-6-6-11a6 6 0 1 1 12 0c0 5-6 11-6 11zM12 8v4",cal:"M4 5h16v15H4zM4 10h16M8 3v4M16 3v4",cam:"M3 8h4l2-3h6l2 3h4v12H3zM12 10a4 4 0 1 0 0 8 4 4 0 1 0 0-8",check:"M4 12l5 5L20 6",menu:"M4 7h16M4 12h16M4 17h16",close:"M6 6l12 12M18 6L6 18",card:"M3 6h18v12H3zM3 10h18M7 15h4",pie:"M12 3v9h9M12 3a9 9 0 1 0 9 9",cart:"M3 4h2l2.5 11h11L21 7H6.5M9 20a1 1 0 1 0 0-.1M18 20a1 1 0 1 0 0-.1",days:"M4 20V12M9 20V6M14 20v-9M19 20V9",
@@ -798,8 +855,8 @@ function pie(el,cs,hEl,base,wide){const tot=cs.reduce((a,x)=>a+x[1],0);
  hEl.textContent=`${cs[0][0]} הוא ${Math.round(cs[0][1]/tot*100)}% מההוצאות`;
  const R=78,C=2*Math.PI*R;let off=0;
  const sg=cs.map(([k,v],i)=>{const len=v/tot*C,g=cs.length>1?Math.min(2,len/3):0,o=`<circle class="sg" data-k="${i}" cx="100" cy="100" r="${R}" fill="none" stroke="${CCOL[k]||"#9fb3c8"}" stroke-width="28" stroke-dasharray="${Math.max(.5,len-g).toFixed(2)} ${C.toFixed(2)}" stroke-dashoffset="${(-off).toFixed(2)}" transform="rotate(-90 100 100)"><title>${esc(k)}</title></circle>`;off+=len;return o}).join("");
- el.innerHTML=`<div class="pie${wide?" wide":""}"><div class="pw"><svg viewBox="0 0 200 200" role="img" aria-label="עוגת הוצאות לפי סוג"><circle cx="100" cy="100" r="96" fill="none" stroke="rgba(150,215,255,.3)" stroke-dasharray="1 5"/><g class="pin">${sg}</g><circle cx="100" cy="100" r="58" fill="rgba(11,44,94,.55)" stroke="rgba(150,215,255,.35)"/>
- <text class="p1" x="100" y="98" text-anchor="middle" font-family="Exo 2, Heebo, sans-serif" font-size="21" font-weight="700" fill="#fff">${fmt(tot)} ₪</text><text class="p2" x="100" y="120" text-anchor="middle" font-size="12" fill="#cfe8ff">סה״כ הוצאות</text></svg></div>
+ el.innerHTML=`<div class="pie${wide?" wide":""}"><div class="pw"><svg viewBox="0 0 200 200" role="img" aria-label="עוגת הוצאות לפי סוג"><circle cx="100" cy="100" r="96" fill="none" stroke="rgba(150,215,255,.3)" stroke-dasharray="1 5"/><g class="pin">${sg}</g><circle cx="100" cy="100" r="58" fill="#fff" stroke="#e6edf4"/>
+ <text class="p1" x="100" y="98" text-anchor="middle" font-family="Exo 2, Heebo, sans-serif" font-size="21" font-weight="700" fill="#14263b">${fmt(tot)} ₪</text><text class="p2" x="100" y="120" text-anchor="middle" font-size="12" fill="#6b7f95">סה״כ הוצאות</text></svg></div>
  <div>${cs.map(([k,v],i)=>`<button class="lgr" data-k="${i}"><i class="sw" style="background:${CCOL[k]||"#9fb3c8"};color:${CCOL[k]||"#9fb3c8"}"></i><span class="t">${esc(k)}</span><b>${fmt(v)} ₪</b><span class="m">${Math.round(v/tot*100)}%</span></button>`).join("")}</div></div>`;
  let cur=-1;el.onclick=e=>{const t=e.target.closest("[data-k]");if(!t)return;const i=+t.dataset.k;cur=cur===i?-1:i;
   el.querySelectorAll(".sg").forEach(x=>{x.classList.toggle("dim",cur>=0&&+x.dataset.k!==cur);x.classList.toggle("act",+x.dataset.k===cur)});
