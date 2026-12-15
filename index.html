@@ -322,6 +322,20 @@ nav.fo #nav .np{background:#06203f!important;color:#bff3ff!important;box-shadow:
 /* side menu: above the bottom bar, sticky close button (2026-12-15) */
 #ovl{z-index:24!important}.drw{z-index:25!important;height:100%;height:100dvh;bottom:auto!important;padding-top:0!important;padding-bottom:calc(28px + env(safe-area-inset-bottom,0px))!important}
 .drw .dh{position:sticky;top:0;z-index:2;background:#fff;margin:0 -14px 8px;padding:calc(12px + env(safe-area-inset-top,0px)) 20px 10px}
+/* side menu: tiles + list (user chose 2026-12-15) */
+.drw .dtl{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin:6px 0 4px}
+.drw .dtt{background:var(--bg)!important;color:#14263b!important;border:0;border-radius:18px;padding:14px 4px 11px;min-height:0;box-shadow:none!important;font:600 12.5px/1.25 Heebo,sans-serif;display:flex;flex-direction:column;align-items:center;gap:8px;text-align:center}
+.drw .dtt .ti{width:42px;height:42px;border-radius:14px;background:#fff;display:grid;place-items:center;color:var(--c);box-shadow:0 2px 6px rgba(20,38,59,.08)}
+.drw .dtt:active{transform:scale(.96)}
+.drw h4{margin:18px 10px 4px!important;font-size:12.5px!important}
+/* side menu: right drawer, frosted glass look (2026-12-15) */
+.drw{border-radius:28px 0 0 28px!important;border-left:1px solid rgba(255,255,255,.95)!important;background:rgba(255,255,255,.88)!important;backdrop-filter:blur(22px) saturate(1.5)!important;-webkit-backdrop-filter:blur(22px) saturate(1.5)!important;box-shadow:-10px 0 50px rgba(20,38,59,.28)!important}
+.drw .dh{background:rgba(255,255,255,.94)!important;border-bottom:0!important;border-radius:28px 0 0 0}
+.drw .dch{display:flex;flex-wrap:wrap;gap:8px;padding:2px 2px 4px}
+.drw .dch .di{width:auto!important;min-height:38px;padding:7px 13px!important;border-radius:99px!important;background:#fff!important;border:1px solid #e3ebf3!important;font-size:13.5px!important;gap:6px!important}
+.drw .dch .di svg{width:17px;height:17px}
+.drw .dch .di:active,.drw .dch .di.on{background:#e3f2ff!important}
+.drw h4{margin:14px 6px 6px!important}
 /* quick add: light HUD (white, clean, thin blue tech lines) 2026-12-15 */
 #qa .qab{background:rgba(20,38,59,.4)!important}
 #qa .qas{background:#fff!important;border:0!important;color:#14263b!important;box-shadow:0 -10px 40px rgba(20,38,59,.18),inset 0 2px 0 #41d1ff!important}
@@ -964,7 +978,10 @@ const MENU=[["ראשי",[["סקירה","home",()=>go(0)]]],
  ["יעד והישגים",[["יעד ומשלוחים","target",()=>go(2)],["הישגים","medal",()=>go(3)]]],
  ...(window.BUD_SETUP?[["חיבורים ושיתוף",[["חיבור וואטסאפ","note",()=>{closeDrw();BUD_SETUP("wa")}],["חיבור AI לקבלות","cam",()=>{closeDrw();BUD_SETUP("ai")}],["שיתוף התקציב","wallet",()=>{closeDrw();BUD_SETUP("share")}]]]]:[])];
 const MF=[];
-$("drl").innerHTML=MENU.map(([g,its])=>`<h4>${g}</h4>`+its.map(([t,i,f])=>{MF.push(f);return `<button class="di" data-m="${MF.length-1}">${ic(i,20)}<span>${t}</span></button>`}).join("")).join("");
+{const TILE={"מצב החודש":["#f0ecff","#7b5cff"],"עוגת הוצאות":["#f0ecff","#7b5cff"],"יעד ומשלוחים":["#fff4d6","#e08a00","יעד"],"הוצאות קבועות":["#e8f3ff","#1b8dff"],"סגירת חודש":["#e8f3ff","#1b8dff"],"הישגים":["#fff4d6","#e08a00"]},TK=Object.keys(TILE),tl=[],rest=[],cn=[];
+ MENU.forEach(([g,its])=>its.forEach(([t,i,f])=>{MF.push(f);const k=MF.length-1;if(t==="סקירה")return;if(TILE[t])tl.push([t,i,k]);else(g==="חיבורים ושיתוף"?cn:rest).push([t,i,k])}));
+ tl.sort((a,b)=>TK.indexOf(a[0])-TK.indexOf(b[0]));const row=([t,i,k])=>`<button class="di" data-m="${k}">${ic(i,20)}<span>${t}</span></button>`;
+ $("drl").innerHTML=`<div class="dtl">`+tl.map(([t,i,k])=>{const [bg,c,l]=TILE[t];return `<button class="dtt" data-m="${k}" style="--bg:${bg};--c:${c}"><span class="ti">${ic(i,22)}</span><span>${l||t}</span></button>`}).join("")+`</div><h4>עוד</h4><div class="dch">`+rest.map(row).join("")+`</div>`+(cn.length?`<h4>חיבורים ושיתוף</h4><div class="dch">`+cn.map(row).join("")+`</div>`:"")}
 function openDrw(){$("drw").classList.add("on");$("ovl").classList.add("on");document.documentElement.classList.add("lock");setTimeout(()=>$("drx").focus(),50)}
 function closeDrw(){$("drw").classList.remove("on");$("ovl").classList.remove("on");document.documentElement.classList.remove("lock")}
 function go(t,p,av,el){closeDrw();goTab(t);if(p!=null)goPane(p);if(av)setAV(av);if(el)setTimeout(()=>{const x=$(el);if(!x)return;x.scrollIntoView({behavior:matchMedia("(prefers-reduced-motion:reduce)").matches?"auto":"smooth",block:"start"});if(el==="amt")x.focus({preventScroll:true})},80)}
