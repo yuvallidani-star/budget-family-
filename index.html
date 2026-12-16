@@ -2,6 +2,16 @@
 <html lang="he" dir="rtl"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>התקציב שלנו</title>
+<meta name="theme-color" content="#0d3566">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="התקציב שלנו">
+<meta name="application-name" content="התקציב שלנו">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png">
+<script>/* home-screen app: iPhone keeps the page address (with the private code), so it gets no manifest; other phones get one */
+(function(){var ua=navigator.userAgent,ios=/iP(hone|ad|od)/.test(ua)||(/Macintosh/.test(ua)&&navigator.maxTouchPoints>1);if(!ios){var l=document.createElement("link");l.rel="manifest";l.href="manifest.webmanifest";document.head.appendChild(l)}})();</script>
 <link href="https://fonts.googleapis.com/css2?family=Exo+2:wght@500;700&family=Heebo:wght@400;500;700;800&display=swap" rel="stylesheet">
 <style>
 [hidden]{display:none!important}
@@ -533,7 +543,10 @@ nav #nav .np span{transition:transform .2s;display:block}nav.fo #nav .np span{tr
 /* Web version: replaces Claude's shared database with Firebase. Data lives under f/<key>/..., key comes from the link (#k=...). */
 (function(){
  var CFG={"apiKey": "AIzaSyBKAi7wWJoQXZwZL2AS3m-W4JVwgg92uHk", "authDomain": "my-project-f1f85.firebaseapp.com", "projectId": "my-project-f1f85", "storageBucket": "my-project-f1f85.firebasestorage.app", "messagingSenderId": "377864723521", "appId": "1:377864723521:web:9b5ce41eb959ae97babac0"};
- var key="";try{var m=location.hash.match(/[#&]k=([\w-]{16,})/);if(m){key=m[1];localStorage.setItem("budkey",key);history.replaceState(null,"",location.pathname+location.search)}else key=localStorage.getItem("budkey")||""}catch(e){}
+ var key="";try{var m=location.hash.match(/[#&]k=([\w-]{16,})/);if(m){key=m[1];localStorage.setItem("budkey",key)}else key=localStorage.getItem("budkey")||""}catch(e){}
+ /* keep the private code in the address, so "Add to Home Screen" saves a link that opens this budget */
+ function keepK(){try{if(key&&!/[#&]k=/.test(location.hash))history.replaceState(history.state,"",location.pathname+location.search+"#k="+key)}catch(e){}}
+ keepK();window.addEventListener("hashchange",keepK);
  function lsGet(k){try{return localStorage.getItem(k)||""}catch(e){return ""}}function lsSet(k,v){try{if(v)localStorage.setItem(k,v);else localStorage.removeItem(k)}catch(e){}}
  var dbP=null;
  function getDb(){if(dbP)return dbP;dbP=new Promise(function(res){try{if(!key||!window.firebase){res(null);return}
@@ -624,7 +637,7 @@ nav #nav .np span{transition:transform .2s;display:block}nav.fo #nav .np span{tr
  window.BUD_NOKEY=!key;
 })();
 </script>
-<style>#nokey{position:fixed;inset:0;z-index:9999;display:flex;flex-direction:column;gap:14px;align-items:center;justify-content:center;background:linear-gradient(#eef5fc,#a9c9ea);font:500 17px Heebo,sans-serif;text-align:center;padding:24px;color:#0b2747}#nokey h1{margin:0;font-size:28px}#nokey p{margin:0;max-width:330px;line-height:1.5}#nokey button{font:700 17px Heebo,sans-serif;padding:14px 22px;border-radius:14px;border:0;background:linear-gradient(135deg,#8fe8ff,#41d1ff 60%,#1b8dff);color:#032449;box-shadow:0 6px 20px rgba(27,141,255,.35);cursor:pointer}#nokey small{max-width:330px;opacity:.75;line-height:1.4}
+<style>#nokey{position:fixed;inset:0;z-index:9999;display:flex;flex-direction:column;gap:14px;align-items:center;justify-content:center;background:linear-gradient(#eef5fc,#a9c9ea);font:500 17px Heebo,sans-serif;text-align:center;padding:24px;color:#0b2747}#nokey h1{margin:0;font-size:28px}#nokey p{margin:0;max-width:330px;line-height:1.5}#nokey button{font:700 17px Heebo,sans-serif;padding:14px 22px;border-radius:14px;border:0;background:linear-gradient(135deg,#8fe8ff,#41d1ff 60%,#1b8dff);color:#032449;box-shadow:0 6px 20px rgba(27,141,255,.35);cursor:pointer}#nokey small{max-width:330px;opacity:.75;line-height:1.4}#nokey .nkp{display:flex;gap:8px;width:min(100%,360px)}#nokey .nkp input{flex:1;font:16px Heebo,sans-serif;padding:12px;border-radius:12px;border:1px solid #7fa9d6;background:#fff;color:#0b2747}#nokey .nkp button{padding:12px 18px}#nke{color:#b3261e;font-size:15px;max-width:330px}#nokey .nkn{background:#fff;color:#0b2747;box-shadow:none;border:1px solid #7fa9d6}
 #bset{position:fixed;inset:0;z-index:60;background:rgba(5,25,60,.55);display:none;align-items:flex-end;justify-content:center}#bset.on{display:flex}
 #bset .bsc{width:min(560px,100%);max-height:88vh;overflow-y:auto;overscroll-behavior:contain;background:rgba(8,34,76,.97);border:1px solid rgba(150,215,255,.4);border-radius:22px 22px 0 0;padding:16px 18px calc(18px + env(safe-area-inset-bottom));color:#f2f8ff;font-family:Heebo,sans-serif;box-shadow:0 -10px 40px rgba(5,25,60,.5)}
 #bset .bsh{display:flex;justify-content:space-between;align-items:center;position:sticky;top:-16px;background:rgba(8,34,76,.97);padding:4px 0 8px;z-index:1}#bset .bsh b{font-size:19px}#bset .bsx{width:40px;height:40px;border-radius:12px;border:1px solid rgba(150,210,255,.22);background:rgba(255,255,255,.08);color:#fff;font-size:16px}
@@ -1336,4 +1349,4 @@ function waStart(){if(WAT)return;waSync();WAT=setInterval(waSync,60000);document
  toast("מחובר לנתונים המשותפים");waStart()}catch(e){}})();
 render(true);if(!hasMe())showLogin();
 }
-</script><script>if(window.BUD_NOKEY){var d=document.createElement("div");d.id="nokey";d.innerHTML="<h1>התקציב שלנו</h1><p>קיבלתם קישור לתקציב משותף? פתחו אותו כמו שהוא, עם הקוד שבסופו.</p><button type=button id=nkb>יצירת תקציב חדש</button><small>יוצר תקציב חדש, ריק ופרטי רק לכם. אחרי היצירה תקבלו קישור אישי לשמור ולשתף עם בן או בת הזוג.</small>";document.body.appendChild(d);document.getElementById("nkb").onclick=function(){window.BUD_NEW()}}else{try{if(localStorage.getItem("budfirst")){localStorage.removeItem("budfirst");setTimeout(function(){window.BUD_SETUP&&window.BUD_SETUP("share")},1500)}}catch(e){}}</script></body></html>
+</script><script>if(window.BUD_NOKEY){var d=document.createElement("div");d.id="nokey";d.innerHTML="<h1>התקציב שלנו</h1><p>קיבלתם קישור לתקציב משותף? פתחו אותו כמו שהוא, עם הקוד שבסופו, או הדביקו אותו כאן:</p><div class=nkp><input id=nki type=url dir=ltr inputmode=url autocomplete=off placeholder=\"הדביקו כאן את הקישור\" aria-label=\"הקישור לתקציב\"><button type=button id=nko>פתיחה</button></div><div id=nke role=alert></div><button type=button id=nkb class=nkn>יצירת תקציב חדש</button><small>יוצר תקציב חדש, ריק ופרטי רק לכם. אחרי היצירה תקבלו קישור אישי לשמור ולשתף עם בן או בת הזוג.</small>";document.body.appendChild(d);document.getElementById("nkb").onclick=function(){if(window.navigator.standalone||matchMedia("(display-mode: standalone)").matches){if(!confirm("ליצור תקציב חדש וריק? אם יש לכם כבר תקציב, עדיף להדביק את הקישור שלו."))return}window.BUD_NEW()};document.getElementById("nko").onclick=function(){var v=document.getElementById("nki").value||"",m=v.match(/[#&]k=([\w-]{16,})/);if(!m){document.getElementById("nke").textContent="לא מצאתי קוד בקישור. העתיקו את כל הקישור לתקציב, עם החלק שבסופו.";return}try{localStorage.setItem("budkey",m[1])}catch(e){}location.replace(location.pathname+"#k="+m[1]);location.reload()}}else{try{if(localStorage.getItem("budfirst")){localStorage.removeItem("budfirst");setTimeout(function(){window.BUD_SETUP&&window.BUD_SETUP("share")},1500)}}catch(e){}}</script></body></html>
