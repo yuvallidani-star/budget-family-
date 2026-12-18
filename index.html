@@ -458,8 +458,8 @@ nav #nav .np span{transition:transform .2s;display:block}nav.fo #nav .np span{tr
   <div class="row" style="margin-top:10px"><div><label for="n2">שם</label><input id="n2"></div><div><label for="i2">משכורת נטו ₪</label><input id="i2" type="number" inputmode="numeric"></div></div>
   <div class="row" style="margin-top:10px"><div><label for="meis">הטלפון הזה שייך ל</label><select id="meis"></select></div><div><label for="payday">יום כניסת המשכורת בחודש</label><input id="payday" type="number" inputmode="numeric" min="1" max="28"></div></div>
   <div class="m" id="incs" style="margin-top:12px"></div></div>
-  <div class="card"><h2>יעד, אשראי ומשלוחים</h2>
-  <div class="row"><div><label for="goal">יעד חיסכון חודשי ₪</label><input id="goal" type="number" inputmode="numeric"></div><div><label for="pay">הכנסה ממוצעת למשלוח ₪</label><input id="pay" type="number" inputmode="decimal"></div></div>
+  <div class="card"><h2>אשראי ומשלוחים</h2>
+  <div class="row"><div><label for="pay">הכנסה ממוצעת למשלוח ₪</label><input id="pay" type="number" inputmode="decimal"></div></div>
   <div class="row" style="margin-top:10px"><div><label for="ccday">יום חיוב כרטיס האשראי</label><input id="ccday" type="number" inputmode="numeric" min="1" max="28"></div><div><label for="dvwho">מי עושה משלוחים</label><select id="dvwho"><option value="1">אני</option><option value="2">בן/בת הזוג</option></select></div></div>
   <div class="m" style="margin-top:10px">שינוי כאן מתעדכן אצל שניכם.</div></div>
  </div>
@@ -507,7 +507,7 @@ nav #nav .np span{transition:transform .2s;display:block}nav.fo #nav .np span{tr
  </div>
  <div id="avy" hidden>
   <div class="mnav"><button class="s" id="yprev" aria-label="שנה קודמת">›</button><b id="yname"></b><button class="s" id="ynext" aria-label="שנה הבאה">‹</button></div>
-  <div class="card"><h2 id="gyh"></h2><div id="gy"></div><div class="lg"><span><i class="dot" style="background:var(--acc)"></i>נחסך</span><span><i class="dot" style="background:var(--red)"></i>גירעון</span><span><i class="dot" style="background:var(--gold2)"></i>יעד חודשי</span></div></div>
+  <div class="card"><h2 id="gyh"></h2><div id="gy"></div><div class="lg"><span><i class="dot" style="background:var(--acc)"></i>נחסך</span><span><i class="dot" style="background:var(--red)"></i>גירעון</span><span id="gylg"><i class="dot" style="background:var(--gold2)"></i>חיסכון חודשי</span></div></div>
   <div class="card"><h2 id="yph">לאן הלך הכסף השנה</h2><div id="ycats"></div></div>
   <div class="card"><h2>פירוט לפי חודשים</h2><div class="scroll" id="ty"></div><div class="m" style="margin-top:8px">חודשים שנסגרו מחושבים לפי ההכנסות וההוצאות הקבועות שהיו ביום הסגירה. חודשים פתוחים לפי ההגדרות הנוכחיות.</div></div>
  </div>
@@ -518,6 +518,7 @@ nav #nav .np span{transition:transform .2s;display:block}nav.fo #nav .np span{tr
 </section>
 
 <section class="tab" id="t2">
+ <div class="card" id="svg"><h2>חיסכון חודשי (לא חובה)</h2><div class="m">בלי חיסכון, המטרה היא פשוט לסיים כל חודש בפלוס. אם תקבעו סכום, הוא יישמר בצד והתקציב היומי יקטן בהתאם.</div><div class="row" style="margin-top:10px"><div><label for="sgoal">כמה לחסוך כל חודש ₪</label><input id="sgoal" type="number" inputmode="numeric" placeholder="0 = בלי חיסכון"></div></div><div class="m" id="sgm" style="margin-top:8px"></div></div>
  <div class="two"><div class="card" id="sv"></div>
  <div class="card"><h2>דיווח משלוחים</h2><div class="row"><div><label for="dn">כמה משלוחים נעשו</label><input id="dn" type="number" inputmode="numeric"></div><div><label for="dnd">ביום</label><input id="dnd" type="date"></div></div><div style="margin-top:10px"><button id="adddel">שמירה</button></div><div class="m" id="dvl" style="margin-top:12px"></div></div></div>
  <div class="card soft" id="adv"></div>
@@ -685,7 +686,7 @@ try{const x=localStorage.getItem("bud");if(x)S=Object.assign(S,JSON.parse(x))}ca
 S.learn=S.learn||{};S.ann=S.ann||[];S.rcp=S.rcp||[];S.stm=S.stm||[];S.mon=S.mon||{};S.wamap=S.wamap||{};S.badges=S.badges||{};S.won=S.won||{};
 if(S.bv!==2){S.won={}}if(S.bv!==3){S.badges={};S.bv=3}S.wk=S.wk||{};
 const ME=()=>{try{return localStorage.getItem("budme")==="2"?"2":"1"}catch(e){return "1"}},meName=()=>ME()==="2"?S.n2:S.n1;
-let GOAL=+S.goal||5000,PAY=+S.pay||30;
+let GOAL=Math.max(0,+S.sgoal||0),PAY=+S.pay||30;
 const $=i=>document.getElementById(i),save=()=>{try{localStorage.setItem("bud",JSON.stringify(S))}catch(e){}};
 let mk=TD.slice(0,7),dim=dimOf(mk);const fmt=n=>Math.round(+n||0).toLocaleString("he-IL"),fmt2=n=>(+n||0).toLocaleString("he-IL",{minimumFractionDigits:2,maximumFractionDigits:2});
 const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
@@ -695,7 +696,7 @@ const showDt=()=>{const v=$("dt").value||TD,d=new Date(v+"T12:00"),y=iso(new Dat
 $("dt").value=TD;showDt();$("dt").oninput=$("dt").onchange=showDt;$("dt").onclick=()=>{try{$("dt").showPicker()}catch(e){}};
 $("cat").innerHTML=CATS.map(c=>"<option>"+c+"</option>").join("");
 $("anm").innerHTML=HM.map((m,i)=>`<option value="${i+1}">${m}</option>`).join("");
-const CF=["n1","n2","i1","i2","payday","goal","pay","ccday","dvwho"];
+const CF=["n1","n2","i1","i2","payday","sgoal","pay","ccday","dvwho"];
 function fillCfg(){CF.forEach(k=>{if(document.activeElement!==$(k))$(k).value=(k[0]==="n"?S[k]:(+S[k]||""))})}
 fillCfg();
 const logSet=()=>new Set([...S.exp.map(e=>e.at||e.date),...S.del.map(d=>d.date)]);
@@ -708,7 +709,7 @@ function calcM(k){const M=S.mon[k]||{},ex=S.exp.filter(e=>e.date&&e.date.startsW
  let proj=saved,pv=vr,est=true,rs="";if(k===mk){const dn=today.getDate(),cur=vr/dn,h=histRate(k);let rate;if(h){const w=dn/dim;rate=w*cur+(1-w)*h.r;rs="hist"}else{rate=cur;rs="cur";est=dn>=7}pv=vr+rate*(dim-dn);proj=saved-(pv-vr)}
  const left=Math.max(0,GOAL-proj);
  return{k,ex,fx,an,vr,pv,spent,inc,dv,saved,proj,est,rs,left,need:Math.ceil(left/PAY),has:ex.length>0||dv>0||!!M.closed}}
-function pastStats(){const o={hit:0,rate:-1};let k=firstKey();while(k<mk){const c=calcM(k);if((c.ex.length||(S.mon[k]||{}).closed)&&c.inc>0){if(c.saved>=GOAL)o.hit++;const t=c.inc+c.dv*PAY;if(t>0)o.rate=Math.max(o.rate,c.saved/t)}k=addM(k,1)}return o}
+function pastStats(){const o={hit:0,rate:-1};let k=firstKey();while(k<mk){const c=calcM(k);if((c.ex.length||(S.mon[k]||{}).closed)&&c.inc>0){if(c.saved>GOAL)o.hit++;const t=c.inc+c.dv*PAY;if(t>0)o.rate=Math.max(o.rate,c.saved/t)}k=addM(k,1)}return o}
 function calc(){return Object.assign(calcM(mk),{allDv:S.del.reduce((a,d)=>a+d.n,0),ps:pastStats()})}
 function dailyOf(c){const d=dimOf(c.k),ds=Array(d).fill(0);c.ex.forEach(e=>ds[+e.date.slice(8,10)-1]+=(+e.amt||0));if(c.k<=mk||c.has){(S.fixed||[]).forEach(f=>{ds[Math.min(d,Math.max(1,+f.day||1))-1]+=(+f.amt||0)});ds[0]+=c.an}return ds}
 function clean(){let last=S.start;S.exp.filter(e=>e.cat==="אוכל בחוץ").forEach(e=>{if(e.date>last&&e.date<=TD)last=e.date});
@@ -722,7 +723,7 @@ const CH=[
  {id:"outcap",e:"cart",n:"תקרת 250 ₪ לאוכל בחוץ",d:"כל האוכל בחוץ של השבוע, ביחד, עד 250 ₪",run:(W,t)=>{const s=sumOn(W.slice(0,t+1),isOut);return{v:s,g:250,inv:1,fail:s>250,done:t===6&&s<=250,txt:s>250?`עברתם את התקרה ב-${fmt(s-250)} ₪`:`${fmt(s)} ₪ מתוך 250 ₪ · נשארו ${fmt(250-s)} ₪`}}},
  {id:"daily",act:1,e:"flame",n:"7 מתוך 7",d:"לרשום לפחות הוצאה אחת בכל יום בשבוע",run:(W,t)=>{const L=logSet(),ok=W.map((d,i)=>i<=t&&L.has(d));const v=ok.filter(Boolean).length,miss=W.slice(0,t).some((d,i)=>!ok[i]);return{days:W.map((d,i)=>ok[i]?1:i<t?-1:0),v,g:7,fail:miss,done:v===7,txt:miss?"פספסתם יום. בשבוע הבא מנסים שוב":`${v} ימים עם רישום מתוך 7`}}},
  {id:"nospend",e:"seed",n:"3 ימים בלי הוצאה",d:"שלושה ימים השבוע בלי שום הוצאה משתנה",run:(W,t)=>{const end=t===6?7:t,f0=S.exp.reduce((m,e)=>e.date&&e.date<m?e.date:m,"9999"),fr=W.map((d,i)=>i<end&&d>=f0&&!S.exp.some(e=>e.date===d));const v=fr.filter(Boolean).length;return{days:W.map((d,i)=>i>=end?0:fr[i]?1:-1),v:Math.min(v,3),g:3,fail:v+(7-end)<3,done:v>=3,txt:v>=3?"הושלם":`${v} מתוך 3 ימים · יום נספר כשהוא נגמר`}}},
- {id:"dlv",act:1,e:"bike",n:"שבוע של 30 משלוחים",d:"משלוחים שמקרבים את היעד",need:s=>S.del.some(d=>d.date<s),run:(W,t)=>{const v=S.del.filter(d=>W.includes(d.date)).reduce((a,d)=>a+(+d.n||0),0);return{v:Math.min(v,30),g:30,fail:false,done:v>=30,txt:v>=30?`${v} משלוחים, כ-${fmt(v*PAY)} ₪`:`${v} מתוך 30 · עוד ${30-v} משלוחים`}}},
+ {id:"dlv",act:1,e:"bike",n:"שבוע של 30 משלוחים",d:"משלוחים שמגדילים את הפלוס",need:s=>S.del.some(d=>d.date<s),run:(W,t)=>{const v=S.del.filter(d=>W.includes(d.date)).reduce((a,d)=>a+(+d.n||0),0);return{v:Math.min(v,30),g:30,fail:false,done:v>=30,txt:v>=30?`${v} משלוחים, כ-${fmt(v*PAY)} ₪`:`${v} מתוך 30 · עוד ${30-v} משלוחים`}}},
  {id:"cart",e:"trend",n:"קניות חכמות",d:"סופר השבוע ב-10% פחות מהממוצע שלכם",need:s=>cartAvg(s)>0,run:(W,t)=>{const g=cartAvg(W[0]),s=sumOn(W.slice(0,t+1),e=>e.cat==="קניות");return{v:s,g,inv:1,fail:s>g,done:t===6&&s<=g,txt:s>g?`עברתם את היעד ב-${fmt(s-g)} ₪`:`${fmt(s)} ₪ מתוך ${fmt(g)} ₪`}}}];
 function chOf(s){const A=CH.filter(c=>!c.need||c.need(s));return A[Math.round(new Date(s+"T12:00")/6048e5)%A.length]}
 function chNow(s,t){const ch=chOf(s),W=wkDays(s),r=ch.run(W,t);if(!ch.act){const L=logSet(),a=W.filter(d=>L.has(d)).length;if(r.done&&a<3){r.done=false;r.txt=(t===6?"לא נספר: ":"")+"האתגר נספר רק עם רישום ב-3 ימים לפחות בשבוע · "+r.txt}}return{ch,W,r}}
@@ -740,8 +741,8 @@ const BAD=[
  {id:"ch1",e:"star",n:"מנצחי האתגר",d:"אתגר שבועי ראשון",p:c=>[wkDone(),1]},
  {id:"ch5",e:"crown",n:"אלופי האתגרים",d:"5 אתגרים שבועיים",p:c=>[wkDone(),5]},
  {id:"cl1",e:"check",n:"סוגרים חשבון",d:"חודש ראשון שנסגר",p:c=>[Object.values(S.mon).filter(m=>m.closed).length,1]},
- {id:"g1",e:"target",n:"בול ביעד",d:"חודש שהסתיים ביעד",p:c=>[c.ps.hit,1]},
- {id:"g3",e:"trend",n:"שלושה חודשים ביעד",d:"3 חודשים שהסתיימו ביעד",p:c=>[c.ps.hit,3]},
+ {id:"g1",e:"target",n:"סיום בפלוס",d:"חודש שהסתיים בפלוס",p:c=>[c.ps.hit,1]},
+ {id:"g3",e:"trend",n:"שלושה חודשים בפלוס",d:"3 חודשים שהסתיימו בפלוס",p:c=>[c.ps.hit,3]},
  {id:"r20",e:"half",n:"חוסכים 20%",d:"חודש שהסתיים עם 20% חיסכון",p:c=>[Math.max(0,Math.round(c.ps.rate*100)),20]},
  {id:"dv100",e:"bike",n:"שליחי השנה",d:"100 משלוחים",p:c=>[c.allDv,100]},
  {id:"rc5",e:"cart",n:"ציידי מבצעים",d:"5 קבלות סרוקות",p:c=>[S.rcp.length,5]}];
@@ -794,12 +795,12 @@ document.querySelector(".qmore").onclick=e=>{const b=e.target.closest("[data-q]"
 $("hmg").onclick=()=>go(2);$("hma").onclick=()=>go(3);
 function homeRender(c,tot){const a=dayAllow();
  $("hst").innerHTML=`<div><div class="s">הכנסות</div><b>${fmt(tot)}</b></div><div><div class="s">הוצאות</div><b>${fmt(c.spent)}</b></div><div><div class="s">${a&&a.left<0?"חריגה היום":"מותר היום"}</div><b class="${a?(a.left<0?"r":"g"):""}">${a?fmt(Math.abs(a.left)):"–"}</b></div>`;
- const p=c.est?Math.max(0,Math.min(1,c.proj/GOAL)):0;
- $("hmg").innerHTML=`<h3>🎯 היעד</h3><div class="v">${fmt(GOAL)} ₪ בחודש</div><div class="m">${!c.est?"עוד מוקדם לצפי":c.proj>=GOAL?"בדרך ליעד ✓":`חסרים ${fmt(GOAL-c.proj)} ₪`}</div><div class="bar"><i style="width:${p*100}%"></i></div>`;
+ {const e=c.proj-GOAL,lf=tot-c.spent-GOAL,q=tot>0?Math.max(0,Math.min(1,lf/tot)):0;
+ $("hmg").innerHTML=`<h3>🔮 סוף החודש</h3><div class="v ${c.est?(e<0?"r":"g"):""}" dir="ltr">${tot<=0||!c.est?"–":(e<0?"−":"+")+fmt(Math.abs(e))+" ₪"}</div><div class="m">${tot<=0?"הזינו הכנסות":!c.est?"הצפי יופיע אחרי שבוע של רישום":e>=0?"בקצב הזה תסיימו בפלוס ✓":a&&a.month>0?`כדי לסיים בפלוס: עד ${fmt(a.allow)} ₪ ליום`:"צריך לצמצם הוצאות"}</div><div class="bar"><i style="width:${q*100}%"></i></div>`}
  const ws=wkOf(TD),X=chNow(ws,dDiff(TD,ws)),bc=BAD.filter(b=>S.badges[b.id]).length,pp=Math.max(0,Math.min(1,X.r.v/X.r.g||0));
  $("hma").innerHTML=`<h3>🏅 הישגים</h3><div class="v">${bc} מתוך ${BAD.length}</div><div class="m">${esc(X.ch.n)}</div><div class="bar gold"><i style="width:${pp*100}%"></i></div>`}
 function render(first){
- GOAL=+S.goal||5000;PAY=+S.pay||30;
+ GOAL=Math.max(0,+S.sgoal||0);PAY=+S.pay||30;
  const c=calc(),dn=today.getDate(),sk=streak(),dl=dim-dn+1;
  const wv=$("who").value;$("who").innerHTML=[S.n1,S.n2].map(n=>"<option>"+esc(n)+"</option>").join("");$("who").value=wv&&[S.n1,S.n2].includes(wv)?wv:meName();
  $("whoc").innerHTML=`${esc($("who").value)}<small>החלפה</small>`;$("pme").innerHTML=`<span class="av">${esc(String(meName()||"?").trim().charAt(0)||"?")}</span>${esc(meName())}`;if(!$("lgn").hidden)renderLogin();
@@ -816,30 +817,31 @@ function render(first){
  let bnh="";try{bnh=localStorage.getItem("budbn")||""}catch(e){}
  $("bn").hidden=!(pc.has&&!(S.mon[pk]||{}).closed)||bnh===pk;
  $("bn").innerHTML=`<span>${mName(pk)} עוד לא נסגר. העלו את פירוטי האשראי כדי לאשר אותו.</span><span class="bnb"><button id="bngo">לסגירת החודש</button><button class="s" id="bnx" aria-label="הסתרה עד החודש הבא">✕</button></span>`;
- const pct=c.est?Math.max(0,Math.min(1,c.proj/GOAL)):0,ahead=c.proj-GOAL,tot=c.inc+c.dv*PAY;
- $("sum").innerHTML=`<div class="lbl">צפי חיסכון לסוף החודש</div><div class="huge ${c.est&&c.proj<0?"r":""}">${c.est?fmt(c.proj)+"<small>₪</small>":"–"}</div>
- <div class="m">${c.est?`מתוך יעד של ${fmt(GOAL)} ₪ · ${Math.round(pct*100)}%`:`יעד החודש: ${fmt(GOAL)} ₪`}</div><div class="bar"><i style="width:${pct*100}%"></i></div>
- <div class="pace"><i class="dot" style="background:${ahead>=0?"var(--acc)":ahead>=-GOAL/2?"var(--gold2)":"var(--red)"}"></i>${tot<=0?"הזינו הכנסות כדי לראות צפי":!c.est?"עוד מוקדם לצפי לסוף החודש":ahead>=0?(ahead<1?"בקצב הזה תגיעו בדיוק ליעד":`בקצב הזה תעברו את היעד ב-${fmt(ahead)} ₪`):`בקצב הזה יחסרו ${fmt(-ahead)} ₪ ליעד`}</div>
+ const tot=c.inc+c.dv*PAY,bal=tot-c.spent,ahead=c.proj-GOAL,pct=tot>0?Math.max(0,Math.min(1,bal/tot)):0,da=dayAllow();
+ $("sum").innerHTML=`<div class="lbl">נשאר בחשבון החודש</div><div class="huge ${bal<0?"r":""}">${tot>0?fmt(bal)+"<small>₪</small>":"–"}</div>
+ <div class="m">${tot>0?`מתוך הכנסות של ${fmt(tot)} ₪${GOAL?` · ${fmt(GOAL)} ₪ שמורים לחיסכון`:""}`:"הזינו הכנסות ברישום"}</div><div class="bar"><i style="width:${pct*100}%"></i></div>
+ <div class="pace"><i class="dot" style="background:${!c.est||ahead>=0?"var(--acc)":"var(--red)"}"></i>${tot<=0?"הזינו הכנסות כדי לראות כמה אפשר להוציא":!c.est?(da?`אפשר להוציא ${fmt(Math.max(0,da.allow))} ₪ ליום עד סוף החודש`:""):ahead>=0?`בקצב הזה תסיימו את החודש בפלוס של ${fmt(ahead)} ₪`:`בקצב הזה תסיימו במינוס של ${fmt(-ahead)} ₪. ${da&&da.month>0?`עד ${fmt(da.allow)} ₪ ליום מחזירים לפלוס`:"צריך לצמצם הוצאות"}`}</div>
  <div class="m">${c.rs==="hist"?`לפי ממוצע החודשים הקודמים וקצב החודש · ${dl} ימים לסוף החודש`:!c.est?"הצפי יופיע אחרי שבוע של רישום, או מיד כשיש חודש קודם סגור":`לפי קצב ההוצאות עד היום · ${dl} ימים לסוף החודש`}</div>`;
  $("hrn").textContent=`רמה ${lvl} · ${sk} ימי רצף · ${bc} הישגים`;
- const avail=tot-c.spent-GOAL,perDay=avail/dl,rate=tot>0?c.proj/tot:0;
+ const avail=tot-c.spent-GOAL,perDay=avail/dl;
  $("kp").innerHTML=`<div class="kpi"><div class="s">הכנסות החודש</div><div class="v">${fmt(tot)} ₪</div><div class="s">${c.dv?`כולל ${fmt(c.dv*PAY)} ₪ משלוחים של ${dvN}`:"משכורות נטו"}</div></div>
  <div class="kpi"><div class="s">הוצאות החודש</div><div class="v">${fmt(c.spent)} ₪</div><div class="s">${fmt(c.fx)} ₪ קבועות${c.an?` · ${fmt(c.an)} ₪ שנתיות`:""} · ${fmt(c.vr)} ₪ משתנות</div></div>
- <div class="kpi"><div class="s">שיעור חיסכון צפוי</div><div class="v ${c.est?(rate>=.2?"g":rate<0?"r":""):""}">${tot>0&&c.est?Math.round(rate*100)+"%":"–"}</div><div class="s">מומלץ 20% ומעלה</div></div>
- <div class="kpi mint"><div class="s">אפשר להוציא ביום</div><div class="v ${perDay<0?"r":""}">${tot>0?fmt(Math.max(0,perDay))+" ₪":"–"}</div><div class="s">${tot>0?(perDay<0?"היעד בסיכון החודש":"ועדיין לעמוד ביעד"):"הזינו הכנסות ברישום"}</div></div>`;
+ <div class="kpi"><div class="s">צפי לסוף החודש</div><div class="v ${c.est?(ahead>=0?"g":"r"):""}" dir="ltr">${tot>0&&c.est?(ahead<0?"−":"+")+fmt(Math.abs(ahead))+" ₪":"–"}</div><div class="s">העיקר לסיים בפלוס</div></div>
+ <div class="kpi mint"><div class="s">אפשר להוציא ביום</div><div class="v ${perDay<0?"r":""}">${tot>0?fmt(Math.max(0,perDay))+" ₪":"–"}</div><div class="s">${tot>0?(perDay<0?"כבר במינוס החודש":"ועדיין לסיים בפלוס"):"הזינו הכנסות ברישום"}</div></div>`;
  ovRender(c,tot,dn);homeRender(c,tot);
  const ccd=Math.min(28,Math.max(1,+S.ccday||10)),pdd=Math.min(dim,Math.max(1,+S.payday||10)),yy=today.getFullYear(),mm=today.getMonth();let nd,amt,fc=null;
  if(dn<=ccd){nd=new Date(yy,mm,ccd);amt=pc.vr}else{nd=new Date(yy,mm+1,ccd);amt=c.vr;fc=c.vr/dn*dim}
  const dd=Math.round((nd-new Date(yy,mm,dn))/864e5),nxA=(S.ann||[]).map(a=>{let mo=+a.mon-1-mm;if(mo<0)mo+=12;return{...a,mo}}).filter(a=>a.mo<=2).sort((a,b)=>a.mo-b.mo);
  $("cc").innerHTML=`<div style="display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;align-items:baseline"><h2 style="margin:0">חיוב האשראי הבא: ${nd.getDate()}.${nd.getMonth()+1}</h2><span class="m">${dd?`בעוד ${dd} ימים`:"היום"}</span></div>
  <div class="row" style="margin-top:10px"><div><div class="lbl">${fc===null?"הוצאות משתנות בחודש הקודם":"נצבר בכרטיס עד היום"}</div><div class="fig2">${fmt(amt)} ₪</div></div>${fc!==null?`<div><div class="lbl">צפי לחיוב לפי הקצב</div><div class="fig2">${fmt(fc)} ₪</div></div>`:""}</div>
- <div class="m hide-s" style="margin-top:8px">ההוצאות המשתנות יורדות מהחשבון ב-${ccd} בחודש שאחרי.${pdd===ccd?" המשכורת והחיוב באים באותו יום, אז הכי בטוח להעביר את החיסכון בהוראת קבע כבר ביום הזה.":""}</div>${nxA.length?`<div class="m" style="margin-top:6px">הוצאות שנתיות קרובות: ${nxA.map(a=>`${esc(a.name)} ${fmt(a.amt)} ₪ ב${HM[+a.mon-1]}`).join(", ")}.</div>`:""}`;
+ <div class="m hide-s" style="margin-top:8px">ההוצאות המשתנות יורדות מהחשבון ב-${ccd} בחודש שאחרי.${pdd===ccd?" המשכורת והחיוב באים באותו יום, אז כדאי לבדוק שיש מספיק בחשבון ביום הזה.":""}</div>${nxA.length?`<div class="m" style="margin-top:6px">הוצאות שנתיות קרובות: ${nxA.map(a=>`${esc(a.name)} ${fmt(a.amt)} ₪ ב${HM[+a.mon-1]}`).join(", ")}.</div>`:""}`;
  $("lvc").innerHTML=`<h2>רמה ${lvl}</h2><div class="m">${xp%100} מתוך 100 נקודות לרמה ${lvl+1}</div><div class="bar gold"><i style="width:${xp%100}%"></i></div><div class="m hide-s" style="margin-top:8px">כל יום עם רישום מוסיף 10 נקודות, כל משלוח 2, כל הישג 20, כל אתגר שבועי 50.</div>`;
  $("wk").innerHTML=chCard(CX,0);$("chb").innerHTML=chCard(CX,1);
- $("sv").innerHTML=c.left>0?`<h2>משלוחים של ${dvN} עד היעד</h2><div class="need">${fmt(c.need)}</div><div style="font-weight:500;margin-top:6px">משלוחים של כ-${fmt(PAY)} ₪ יסגרו את הפער</div><div class="m" style="margin-top:6px">כ-${Math.ceil(c.need/dl)} משלוחים ביום ב-${dl} הימים שנשארו · בוצעו החודש ${c.dv}</div>`:`<h2>משלוחים עד היעד</h2><div class="need">0</div><div style="font-weight:500;margin-top:6px">לפי הקצב אתם ביעד גם בלי משלוחים נוספים. בוצעו החודש ${c.dv}</div>`;
+ $("sv").innerHTML=c.left>0?`<h2>משלוחים של ${dvN} עד הפלוס</h2><div class="need">${fmt(c.need)}</div><div style="font-weight:500;margin-top:6px">משלוחים של כ-${fmt(PAY)} ₪ יסגרו את הפער</div><div class="m" style="margin-top:6px">כ-${Math.ceil(c.need/dl)} משלוחים ביום ב-${dl} הימים שנשארו · בוצעו החודש ${c.dv}</div>`:`<h2>משלוחים עד הפלוס</h2><div class="need">0</div><div style="font-weight:500;margin-top:6px">לפי הקצב תסיימו בפלוס גם בלי משלוחים נוספים. בוצעו החודש ${c.dv}</div>`;
  dvlPaint();
  const em3=c.spent*3,em6=c.spent*6;
- $("adv").innerHTML=`<h2>המלצת יועץ: למה לחסוך?</h2><div style="font-size:15px">${c.spent>0?`ההוצאות שלכם החודש עומדות על ${fmt(c.spent)} ₪. הצעד הראשון הוא קרן חירום של 3 עד 6 חודשי הוצאות, כלומר <b>${fmt(em3)}–${fmt(em6)} ₪</b>, בפיקדון או בקרן כספית נזילה. ב-${fmt(GOAL)} ₪ בחודש תגיעו לרף התחתון בעוד כ-${Math.ceil(em3/GOAL)} חודשים. אחרי זה אפשר לקבוע מטרה עם תאריך, כמו דירה או רכב.`:"ברגע שיירשמו הוצאות, כאן יופיע גודל קרן החירום המומלץ עבורכם (3 עד 6 חודשי הוצאות) ותוך כמה חודשים תגיעו אליה."}</div>`;
+ $("adv").innerHTML=`<h2>המלצת יועץ: לסיים כל חודש בפלוס</h2><div style="font-size:15px">${c.spent>0?`ההוצאות שלכם החודש עומדות על ${fmt(c.spent)} ₪. הכלל הפשוט: לא לעבור את הסכום היומי, ואז החודש נגמר בפלוס. כל שקל שנשאר בסוף החודש כדאי להעביר לקרן חירום של 3 עד 6 חודשי הוצאות, כלומר <b>${fmt(em3)}–${fmt(em6)} ₪</b>, בפיקדון או בקרן כספית נזילה.`:"ברגע שיירשמו הוצאות, כאן יופיע כמה אפשר להוציא ביום כדי לסיים בפלוס, וגודל קרן החירום המומלץ עבורכם."}</div>`;
+ $("sgm").textContent=GOAL?`נשמרים ${fmt(GOAL)} ₪ בצד כל חודש. בלעדיהם הייתם יכולים להוציא עוד ${fmt(GOAL/dl)} ₪ ביום.`:"כרגע בלי חיסכון קבוע: כל מה שנשאר בסוף החודש הוא הפלוס שלכם.";
  $("fxl").innerHTML=(S.fixed||[]).length?S.fixed.map(f=>`<div class="li"><span>${esc(f.name)} <span class="m">· ביום ${esc(f.day)}</span></span><span><b>${fmt(f.amt)} ₪</b><a href="#" class="x" data-f="${esc(f.id)}" aria-label="מחיקה">✕</a></span></div>`).join("")+`<div class="li"><b>סה״כ בחודש</b><b>${fmt(fixSum())} ₪</b></div>`:'<div class="m">עוד לא הוגדרו הוצאות קבועות</div>';
  const AN=(S.ann||[]).slice().sort((a,b)=>a.mon-b.mon),anT=AN.reduce((a,x)=>a+(+x.amt||0),0);
  $("anl").innerHTML=AN.length?AN.map(a=>`<div class="li"><span>${esc(a.name)} <span class="m">· ${HM[+a.mon-1]}</span></span><span><b>${fmt(a.amt)} ₪</b><a href="#" class="x" data-a="${esc(a.id)}" aria-label="מחיקה">✕</a></span></div>`).join("")+`<div class="li"><b>סה״כ בשנה</b><b>${fmt(anT)} ₪</b></div><div class="m" style="margin-top:10px">בממוצע ${fmt(anT/12)} ₪ בחודש. טיפ: העבירו את הסכום הזה כל חודש לחשבון או פיקדון נפרד, ואז החיוב השנתי לא יפתיע.</div>`:'<div class="m">עוד לא הוגדרו הוצאות שנתיות</div>';
@@ -848,16 +850,16 @@ function render(first){
  $("list").innerHTML=L.length?L.map(e=>`<div class="li"><span>${esc(e.note||e.cat)}<br><span class="m">${esc(e.who)} · ${e.date.slice(8)}/${e.date.slice(5,7)} · ${esc(e.cat)}${e.src==="card"?" · מפירוט אשראי":e.src==="wa"?" · מוואטסאפ":""}${e.by&&e.by!==e.who?" · נרשם ע״י "+esc(e.by):""}</span></span><span><b>${fmt(e.amt)} ₪</b><a href="#" class="x" data-e="${esc(e.id)}" aria-label="עריכה">✎</a><a href="#" class="x" data-d="${esc(e.id)}" aria-label="מחיקה">✕</a></span></div>`).join(""):'<div class="m">אין הוצאות עדיין החודש</div>';
  $("bgs").innerHTML=BAD.map(b=>{const[v,g]=b.p(c),on=!!S.badges[b.id];return `<div class="bd ${on?"":"off"}"><div class="md">${ic(b.e,26)}</div>${b.n}<div class="ds">${b.d}</div>${on?`<div class="ds ok">${ic("check",14)} הושג</div>`:`<div class="bar gold"><i style="width:${Math.max(0,Math.min(1,v/g))*100}%"></i></div><div class="ds">${fmt(Math.min(v,g))}/${fmt(g)}</div>`}</div>`}).join("");
  $("bgsum").textContent=`${bc} מתוך ${BAD.length} הישגים · ${wkDone()} אתגרים שבועיים הושלמו`;
- mood=c.proj>=GOAL?2:(c.proj>=GOAL*.5?1:0);
+ mood=c.proj>=GOAL?2:(tot-c.spent-GOAL>=0?1:0);
  const cs=CATS.map(k=>[k,c.ex.filter(e=>e.cat===k).reduce((a,e)=>a+e.amt,0)]),top=cs.slice().sort((a,b)=>b[1]-a[1])[0];
- tips=mood===2?["אתם לפני הקצב. העבירו את העודף לחיסכון כבר עכשיו, לפני שהוא מתפזר.","הוראת קבע לחיסכון ביום המשכורת היא הדרך הבטוחה ביותר לעמוד ביעד.","כסף שיושב בעו״ש לא מרוויח. קרן כספית או פיקדון קצר שומרים על נזילות ומניבים ריבית."]:
- [top&&top[1]>0?`ההוצאה המשתנה הגדולה החודש היא ${top[0]} (${fmt(top[1])} ₪). שם הכי קל לקצץ.`:"תעדו כל הוצאה, גם קטנה. אי אפשר לנהל את מה שלא רואים.",c.left>0?`עוד ${fmt(c.need)} משלוחים סוגרים את הפער ליעד.`:"בקצב הזה תעברו את היעד. שווה להעביר את העודף לחיסכון כבר עכשיו.","בדקו פעם ברבעון מנויים, ביטוחים והוראות קבע. שם מסתתר כסף.","קנייה מעל 500 ₪? חכו 24 שעות לפני שמחליטים.","צלמו קבלות מהסופר: אחרי כמה קניות תראו איפה כל מוצר הכי זול."];
+ tips=mood===2?["אתם לפני הקצב. העבירו את העודף לחיסכון כבר עכשיו, לפני שהוא מתפזר.","הוראת קבע לחיסכון ביום המשכורת היא הדרך הבטוחה לשמור על הפלוס.","כסף שיושב בעו״ש לא מרוויח. קרן כספית או פיקדון קצר שומרים על נזילות ומניבים ריבית."]:
+ [top&&top[1]>0?`ההוצאה המשתנה הגדולה החודש היא ${top[0]} (${fmt(top[1])} ₪). שם הכי קל לקצץ.`:"תעדו כל הוצאה, גם קטנה. אי אפשר לנהל את מה שלא רואים.",c.left>0?`עוד ${fmt(c.need)} משלוחים מחזירים אתכם לפלוס.`:"בקצב הזה תסיימו בפלוס. שווה להעביר את העודף לחיסכון כבר עכשיו.","בדקו פעם ברבעון מנויים, ביטוחים והוראות קבע. שם מסתתר כסף.","קנייה מעל 500 ₪? חכו 24 שעות לפני שמחליטים.","צלמו קבלות מהסופר: אחרי כמה קניות תראו איפה כל מוצר הכי זול."];
  if(!tipNow)$("tip").textContent="לחצו על הטבעת לטיפ פיננסי";
  tips=tips.concat(TGEN);
- {const pool=tot-GOAL-c.fx-c.an,left=pool-c.vr;RL=tot>0&&pool>0&&c.est?{pool,left,p:Math.max(0,Math.min(1,left/pool)),md:left/pool>.4?2:left/pool>.15?1:0}:null}
- prog=pct;paint();renderClSel();renderRcp();renderAn();renderStl();save();
+ {const left=tot-c.spent,f=left-GOAL;RL=tot>0?{tot,left,da:dayAllow(),p:Math.max(0,Math.min(1,left/tot)),md:f<0?0:(!c.est||c.proj>=GOAL)?2:1}:null}
+ prog=RL?RL.p:0;paint();renderClSel();renderRcp();renderAn();renderStl();save();
  if(wn&&!first){toast("אתגר השבוע הושלם: "+wn.n+" · +50");boom()}else if(earned.length){toast("הישג חדש: "+earned[0].n);boom()}
- if((pc.ex.length||(S.mon[pk]||{}).closed)&&pc.inc>0&&pc.saved>=GOAL&&!S.won[pk]){S.won[pk]=1;gameSave();boom();toast(mName(pk)+" הסתיים מעל היעד")}
+ if((pc.ex.length||(S.mon[pk]||{}).closed)&&pc.inc>0&&pc.saved>GOAL&&!S.won[pk]){S.won[pk]=1;gameSave();boom();toast(mName(pk)+" הסתיים בפלוס")}
 }
 function uid(){return Date.now().toString(36)+Math.random().toString(36).slice(2,6)}
 const BIG=10000;
@@ -953,7 +955,7 @@ function ring(pct,md){if(RL){pct=RL.p;md=RL.md}
  const nodes=[...Array(12)].map((_,i)=>{const a=i/12*2*Math.PI;return `<circle class="${i%3?"":"nd"}" style="animation-delay:${i*.2}s" cx="${(200+190*Math.cos(a)).toFixed(1)}" cy="${(200+190*Math.sin(a)).toFixed(1)}" r="${i%3?2.5:4}" fill="${i%3?"rgba(255,255,255,.7)":col}"/>`}).join("");
  const cn=s=>`<g class="cn" stroke="${col}" stroke-opacity=".75" stroke-width="1.6" fill="none"><path class="flow" d="M${s<0?-40:440} 150 H${s<0?-6:406} L${s<0?28:372} 172"/><path class="flow" d="M${s<0?-40:440} 250 H${s<0?-6:406} L${s<0?28:372} 228"/><circle cx="${s<0?28:372}" cy="172" r="3.5" fill="${col}"/><circle cx="${s<0?28:372}" cy="228" r="3.5" fill="${col}"/></g>`;
  const drw=Math.abs(pct-lastPct)>.001;
- return `<svg viewBox="0 0 400 400" role="img" aria-label="${RL?`נשארו ${fmt(RL.left)} שקלים להוציא החודש`:`טבעת החיסכון: צפי של ${P} אחוז מהיעד`}">
+ return `<svg viewBox="0 0 400 400" role="img" aria-label="${RL?`נשארו בחשבון ${fmt(RL.left)} שקלים החודש`:"הזינו הכנסות"}">
  <defs><radialGradient id="rcore" cx=".5" cy=".42" r=".6"><stop offset="0" stop-color="${col}" stop-opacity=".45"/><stop offset=".7" stop-color="#0d3566" stop-opacity=".55"/><stop offset="1" stop-color="#0d3566" stop-opacity=".2"/></radialGradient>
  <linearGradient id="rarc" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ffffff"/><stop offset=".45" stop-color="${col}"/><stop offset="1" stop-color="#1b8dff"/></linearGradient>
  <linearGradient id="rsw" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="${col}" stop-opacity="0"/><stop offset="1" stop-color="${col}" stop-opacity=".45"/></linearGradient></defs>
@@ -968,12 +970,11 @@ function ring(pct,md){if(RL){pct=RL.p;md=RL.md}
  <g class="rr r2"><circle cx="200" cy="200" r="118" fill="none" stroke="${col}" stroke-opacity=".55" stroke-width="3" stroke-dasharray="70 22 8 22"/></g>
  <circle cx="200" cy="200" r="100" fill="url(#rcore)" stroke="${col}" stroke-opacity=".7" stroke-width="1.5"/>
  ${pct>=1?`<circle class="halo" cx="200" cy="200" r="106" fill="none" stroke="${col}" stroke-width="3"/>`:""}
- ${RL?`<text x="200" y="168" text-anchor="middle" font-size="17" fill="#cfe8ff">${RL.left<0?"חרגתם החודש ב-":"נשאר להוציא"}</text>
- <text x="200" y="222" text-anchor="middle" font-family="Exo 2, Heebo, sans-serif" font-size="${fmt(Math.abs(RL.left)).length>5?50:58}" font-weight="700" fill="${RL.left<0?"#ff8597":"#fff"}" style="filter:drop-shadow(0 0 10px ${col})" direction="ltr">${fmt(Math.abs(RL.left))} ₪</text>
- <text x="200" y="252" text-anchor="middle" font-size="14" fill="#cfe8ff">מתוך ${fmt(RL.pool)} ₪ לחודש</text>
- <text x="200" y="274" text-anchor="middle" font-size="12.5" fill="${col}">אחרי ${fmt(GOAL)} ₪ לחיסכון</text>`:`<text x="200" y="198" text-anchor="middle" font-family="Exo 2, Heebo, sans-serif" font-size="64" font-weight="700" fill="#fff" style="filter:drop-shadow(0 0 10px ${col})">${P}%</text>
- <text x="200" y="230" text-anchor="middle" font-size="16" fill="#cfe8ff">צפי מהיעד</text>
- <text x="200" y="256" text-anchor="middle" font-family="Exo 2, Heebo, sans-serif" font-size="14" fill="${col}">${fmt(GOAL)} ₪</text>`}</svg>`}
+ ${RL?`<text x="200" y="168" text-anchor="middle" font-size="17" fill="#cfe8ff">${RL.left<0?"מינוס בחשבון":"נשאר בחשבון"}</text>
+ <text x="200" y="222" text-anchor="middle" font-family="Exo 2, Heebo, sans-serif" font-size="${(RL.left<0?1:0)+fmt(Math.abs(RL.left)).length>6?42:(RL.left<0?1:0)+fmt(Math.abs(RL.left)).length>5?48:58}" font-weight="700" fill="${RL.left<0?"#ff8597":"#fff"}" style="filter:drop-shadow(0 0 10px ${col})" direction="ltr">${RL.left<0?"−":""}${fmt(Math.abs(RL.left))} ₪</text>
+ <text x="200" y="252" text-anchor="middle" font-size="14" fill="#cfe8ff">מתוך ${fmt(RL.tot)} ₪ החודש</text>
+ <text x="200" y="274" text-anchor="middle" font-size="13" font-weight="600" fill="${col}">${RL.da&&RL.da.month>0?`${fmt(RL.da.allow)} ₪ ליום עד סוף החודש`:"צריך לצמצם הוצאות"}</text>`:`<text x="200" y="196" text-anchor="middle" font-size="20" font-weight="600" fill="#fff">הזינו הכנסות</text>
+ <text x="200" y="226" text-anchor="middle" font-size="14" fill="#cfe8ff">ונראה כמה אפשר להוציא ביום</text>`}</svg>`}
 const cvE=$("cv"),twE=$("twr");
 function hideTip(){const b=$("tbub");if(b&&!b.hidden){b.classList.remove("on");setTimeout(()=>{if(!b.classList.contains("on"))b.hidden=true},200)}}
 function showTip(t){const b=$("tbub");$("tbt").textContent=t;b.style.top=(twE.offsetTop+twE.offsetHeight-14)+"px";b.hidden=false;b.classList.remove("on");void b.offsetWidth;b.classList.add("on");clearTimeout(tipTm);tipTm=setTimeout(hideTip,9000)}
@@ -990,7 +991,7 @@ if(!RM){$("holo").onpointermove=e=>{if(e.pointerType==="touch")return;const r=tw
 
 /* shared data */
 let DB=null,SMP=null,LIM=null,cfgT,MIG=0,DELQ=null;
-const cfgData=()=>({n1:S.n1,n2:S.n2,i1:+S.i1||0,i2:+S.i2||0,payday:+S.payday||10,goal:+S.goal||5000,pay:+S.pay||30,ccday:+S.ccday||10,dvwho:+S.dvwho||1,wamap:S.wamap||{},learn:S.learn||{}});
+const cfgData=()=>({n1:S.n1,n2:S.n2,i1:+S.i1||0,i2:+S.i2||0,payday:+S.payday||10,sgoal:Math.max(0,+S.sgoal||0),pay:+S.pay||30,ccday:+S.ccday||10,dvwho:+S.dvwho||1,wamap:S.wamap||{},learn:S.learn||{}});
 function cfgSave(){save();if(!DB)return;clearTimeout(cfgT);cfgT=setTimeout(()=>DB.doc("cfg/main").set(cfgData()).catch(()=>toast("השמירה המשותפת נכשלה")),600)}
 const dbPutExp=e=>{save();if(DB)DB.doc("exp/"+e.id).set(e).catch(()=>toast("אין הרשאת כתיבה לנתונים המשותפים"))};
 const dbDelExp=id=>{save();if(DB)DB.doc("exp/"+id).delete().catch(()=>{})};
@@ -1042,30 +1043,31 @@ function pie(el,cs,hEl,base,wide){const tot=cs.reduce((a,x)=>a+x[1],0);
   if(cur<0){p1.textContent=fmt(tot)+" ₪";p2.textContent="סה״כ הוצאות"}else{p1.textContent=Math.round(cs[cur][1]/tot*100)+"%";p2.textContent=cs[cur][0]+" · "+fmt(cs[cur][1])+" ₪"}}}
 function yearView(){
  const ks=HM.map((_,i)=>VY+"-"+pad(i+1)),rows=ks.map(k=>{const c=calcM(k);return{k,c,live:k<=mk&&c.has}}),live=rows.filter(r=>r.live);
- const tot=live.reduce((a,r)=>a+r.c.saved,0),hit=live.filter(r=>r.c.saved>=GOAL).length;
+ const tot=live.reduce((a,r)=>a+r.c.saved,0),hit=live.filter(r=>r.c.saved>GOAL).length;
  pie($("ycats"),catSums(live.map(r=>r.c)),$("yph"),"לאן הלך הכסף השנה",1);
+ $("gylg").hidden=!GOAL;
  $("gyh").textContent=live.length?`נחסכו ${fmt(tot)} ₪ ב-${live.length} חודשים, ממוצע ${fmt(tot/live.length)} ₪ לחודש`:"עוד אין נתונים לשנה הזו";
- const W=320,H=150,vals=live.map(r=>r.c.saved),lo=Math.min(0,...vals),hi=Math.max(GOAL,...vals)*1.1,Y=v=>H-8-(v-lo)/(hi-lo)*(H-22),bw=W/12;
+ const W=320,H=150,vals=live.map(r=>r.c.saved),lo=Math.min(0,...vals),hi=Math.max(GOAL,1,...vals)*1.1,Y=v=>H-8-(v-lo)/(hi-lo)*(H-22),bw=W/12;
  $("gy").innerHTML=`<svg class="ch" style="direction:ltr" viewBox="-4 -6 ${W+8} ${H+24}" role="img" aria-label="חיסכון לפי חודשים">
  <line x1="0" x2="${W}" y1="${Y(0)}" y2="${Y(0)}" stroke="var(--line)"/>
  ${rows.map((r,i)=>{if(!r.live)return `<rect x="${i*bw+bw*.2}" y="${Y(0)-2}" width="${bw*.6}" height="2" fill="var(--bld)"/>`;const v=r.c.saved,y=Math.min(Y(v),Y(0)),h=Math.max(1,Math.abs(Y(v)-Y(0)));return `<rect x="${i*bw+bw*.18}" y="${y}" width="${bw*.64}" height="${h}" rx="2" fill="${v<0?"var(--red)":"var(--acc)"}" opacity="${v>=GOAL||v<0?1:.55}"/>`}).join("")}
- <line x1="0" x2="${W}" y1="${Y(GOAL)}" y2="${Y(GOAL)}" stroke="var(--gold2)" stroke-width="1.5" stroke-dasharray="5 4"/><text x="0" y="${Y(GOAL)-4}" font-size="10" fill="var(--gold)">יעד ${fmt(GOAL)} ₪</text>
+ ${GOAL?`<line x1="0" x2="${W}" y1="${Y(GOAL)}" y2="${Y(GOAL)}" stroke="var(--gold2)" stroke-width="1.5" stroke-dasharray="5 4"/><text x="0" y="${Y(GOAL)-4}" font-size="10" fill="var(--gold)">חיסכון ${fmt(GOAL)} ₪</text>`:""}
  ${rows.map((r,i)=>`<text x="${(i+.5)*bw}" y="${H+12}" text-anchor="middle" font-size="9" fill="${r.k===mk?"var(--ink)":"var(--mut)"}">${HM[i].slice(0,3)}</text>`).join("")}</svg>`;
  $("ty").innerHTML=`<table><thead><tr><th>חודש</th><th class="n">הכנסות</th><th class="n">הוצאות</th><th class="n">נחסך</th><th>מצב</th></tr></thead><tbody>${rows.map(r=>{const fut=r.k>mk,an=r.c.an;if(!r.live)return `<tr><td>${HM[+r.k.slice(5)-1]}</td><td class="n m">–</td><td class="n m">${fut&&an?`צפוי ${fmt(an)} ₪ שנתיות`:"–"}</td><td class="n m">–</td><td>${fut?'<span class="tag">עתידי</span>':""}</td></tr>`;
-  return `<tr><td>${HM[+r.k.slice(5)-1]}</td><td class="n">${fmt(r.c.inc+r.c.dv*PAY)}</td><td class="n">${fmt(r.c.spent)}</td><td class="n ${r.c.saved<0?"r":r.c.saved>=GOAL?"g":""}"><b>${fmt(r.c.saved)}</b></td><td>${(S.mon[r.k]||{}).closed?'<span class="tag ok">נסגר</span>':r.k===mk?'<span class="tag">החודש</span>':'<span class="tag">פתוח</span>'}</td></tr>`}).join("")}
- ${live.length?`<tr class="tot"><td>סה״כ</td><td class="n">${fmt(live.reduce((a,r)=>a+r.c.inc+r.c.dv*PAY,0))}</td><td class="n">${fmt(live.reduce((a,r)=>a+r.c.spent,0))}</td><td class="n">${fmt(tot)}</td><td>${hit}/${live.length} ביעד</td></tr>`:""}</tbody></table>`;
+  return `<tr><td>${HM[+r.k.slice(5)-1]}</td><td class="n">${fmt(r.c.inc+r.c.dv*PAY)}</td><td class="n">${fmt(r.c.spent)}</td><td class="n ${r.c.saved<0?"r":r.c.saved>GOAL?"g":""}"><b>${fmt(r.c.saved)}</b></td><td>${(S.mon[r.k]||{}).closed?'<span class="tag ok">נסגר</span>':r.k===mk?'<span class="tag">החודש</span>':'<span class="tag">פתוח</span>'}</td></tr>`}).join("")}
+ ${live.length?`<tr class="tot"><td>סה״כ</td><td class="n">${fmt(live.reduce((a,r)=>a+r.c.inc+r.c.dv*PAY,0))}</td><td class="n">${fmt(live.reduce((a,r)=>a+r.c.spent,0))}</td><td class="n">${fmt(tot)}</td><td>${hit}/${live.length} בפלוס</td></tr>`:""}</tbody></table>`;
 }
 function graph(c,ds){
  const D=dimOf(c.k),pd=Math.min(D,Math.max(1,+S.payday||10)),cc=Math.min(D,Math.max(1,+S.ccday||10)),cur=c.k===mk,tn=cur?today.getDate():D,dvd=Array(D).fill(0);
  S.del.filter(d=>d.date.startsWith(c.k)).forEach(d=>dvd[+d.date.slice(8,10)-1]+=d.n*PAY);
  const pts=[];let run=0;for(let d=1;d<=tn;d++){run+=dvd[d-1]-ds[d-1]+(d===pd?c.inc:0);pts.push(run)}
- const lo=Math.min(0,...pts),hi=Math.max(GOAL,...pts)*1.08,W=320,H=150,X=d=>(d-1)/(D-1)*W,Y=v=>H-8-(v-lo)/(hi-lo)*(H-20);
+ const lo=Math.min(0,...pts),hi=Math.max(GOAL,1,...pts)*1.08,W=320,H=150,X=d=>(d-1)/(D-1)*W,Y=v=>H-8-(v-lo)/(hi-lo)*(H-20);
  const path=pts.map((v,i)=>(i?"L":"M")+X(i+1).toFixed(1)+" "+Y(v).toFixed(1)).join(""),sx=X(pd),anc=pd<6?"start":pd>D-6?"end":"middle";
- $("g1h").textContent=run>=GOAL&&!cur?"החודש הסתיים מעל היעד":run>=0?`יתרה מצטברת של ${fmt(run)} ₪ ${cur?"עד היום":"בסוף החודש"}`:`היתרה החודשית במינוס של ${fmt(-run)} ₪`;
+ $("g1h").textContent=run>0&&!cur?"החודש הסתיים בפלוס":run>=0?`יתרה מצטברת של ${fmt(run)} ₪ ${cur?"עד היום":"בסוף החודש"}`:`היתרה החודשית במינוס של ${fmt(-run)} ₪`;
  $("g1").innerHTML=`<svg class="ch" style="direction:ltr" viewBox="-6 -6 ${W+12} ${H+24}" role="img" aria-label="גרף מצב חודשי">
  <defs><linearGradient id="ga" x1="0" y1="0" x2="0" y2="1"><stop offset="0" style="stop-color:var(--acc);stop-opacity:.22"/><stop offset="1" style="stop-color:var(--acc);stop-opacity:0"/></linearGradient></defs>
  <line x1="0" x2="${W}" y1="${Y(0)}" y2="${Y(0)}" stroke="var(--line)"/>
- <line x1="0" x2="${W}" y1="${Y(GOAL)}" y2="${Y(GOAL)}" stroke="var(--gold2)" stroke-width="1.5" stroke-dasharray="5 4"/><text x="0" y="${Y(GOAL)-5}" font-size="10" fill="var(--gold)">יעד ${fmt(GOAL)} ₪</text>
+ ${GOAL?`<line x1="0" x2="${W}" y1="${Y(GOAL)}" y2="${Y(GOAL)}" stroke="var(--gold2)" stroke-width="1.5" stroke-dasharray="5 4"/><text x="0" y="${Y(GOAL)-5}" font-size="10" fill="var(--gold)">חיסכון ${fmt(GOAL)} ₪</text>`:""}
  <line x1="${sx}" x2="${sx}" y1="10" y2="${H}" stroke="var(--mut)" stroke-dasharray="2 3"/><text x="${sx}" y="6" text-anchor="${anc}" font-size="10" fill="var(--mut)">${pd===cc?"משכורת וחיוב אשראי":"משכורת"} · ${pd}</text>${pd!==cc?`<line x1="${X(cc)}" x2="${X(cc)}" y1="${H*.2}" y2="${H}" stroke="var(--red)" stroke-dasharray="2 3"/><text x="${X(cc)}" y="${H*.2-3}" text-anchor="middle" font-size="10" fill="var(--red)">אשראי · ${cc}</text>`:""}
  ${pts.length>1?`<path d="${path}L${X(tn)} ${Y(0)}L0 ${Y(0)}Z" fill="url(#ga)"/>`:""}
  <path d="${path}" fill="none" stroke="var(--acc)" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round"/>
@@ -1086,10 +1088,10 @@ function graph(c,ds){
 const MENU=[["ראשי",[["סקירה","home",()=>go(0)]]],
  ["רישום",[["ייבוא מוואטסאפ","note",()=>{$("wad").open=true;go(1,0,null,"wad")}],["הכנסה והגדרות","wallet",()=>go(1,1)],["הוצאות קבועות","pin",()=>go(1,2)],["הוצאות שנתיות","cal",()=>go(1,3)],["סגירת חודש","check",()=>go(1,5)]]],
  ["ניתוח",[["מצב החודש","chart",()=>{setG(1);go(4,null,"m","gcard")}],["הוצאות לפי ימים","days",()=>{setG(2);go(4,null,"m","gcard")}],["עוגת הוצאות","pie",()=>go(4,null,"m","cath")],["סיכום שנתי","cal",()=>go(4,null,"y")],["השוואת מחירים","cart",()=>go(4,null,"p")]]],
- ["יעד והישגים",[["יעד ומשלוחים","target",()=>go(2)],["הישגים","medal",()=>go(3)]]],
+ ["חיסכון והישגים",[["חיסכון ומשלוחים","target",()=>go(2)],["הישגים","medal",()=>go(3)]]],
  ...(window.BUD_SETUP?[["חיבורים ושיתוף",[["חיבור וואטסאפ","note",()=>{closeDrw();BUD_SETUP("wa")}],["חיבור AI לקבלות","cam",()=>{closeDrw();BUD_SETUP("ai")}],["שיתוף התקציב","wallet",()=>{closeDrw();BUD_SETUP("share")}]]]]:[])];
 const MF=[];
-{const TILE={"מצב החודש":["#f0ecff","#7b5cff"],"עוגת הוצאות":["#f0ecff","#7b5cff"],"יעד ומשלוחים":["#fff4d6","#e08a00","יעד"],"הוצאות קבועות":["#e8f3ff","#1b8dff"],"סגירת חודש":["#e8f3ff","#1b8dff"],"הישגים":["#fff4d6","#e08a00"]},TK=Object.keys(TILE),tl=[],rest=[],cn=[];
+{const TILE={"מצב החודש":["#f0ecff","#7b5cff"],"עוגת הוצאות":["#f0ecff","#7b5cff"],"חיסכון ומשלוחים":["#fff4d6","#e08a00","חיסכון"],"הוצאות קבועות":["#e8f3ff","#1b8dff"],"סגירת חודש":["#e8f3ff","#1b8dff"],"הישגים":["#fff4d6","#e08a00"]},TK=Object.keys(TILE),tl=[],rest=[],cn=[];
  MENU.forEach(([g,its])=>its.forEach(([t,i,f])=>{MF.push(f);const k=MF.length-1;if(t==="סקירה")return;if(TILE[t])tl.push([t,i,k]);else(g==="חיבורים ושיתוף"?cn:rest).push([t,i,k])}));
  tl.sort((a,b)=>TK.indexOf(a[0])-TK.indexOf(b[0]));const row=([t,i,k])=>`<button class="di" data-m="${k}">${ic(i,20)}<span>${t}</span></button>`;
  $("drl").innerHTML=`<div class="dtl">`+tl.map(([t,i,k])=>{const [bg,c,l]=TILE[t];return `<button class="dtt" data-m="${k}" style="--bg:${bg};--c:${c}"><span class="ti">${ic(i,22)}</span><span>${l||t}</span></button>`}).join("")+`</div><h4>עוד</h4><div class="dch">`+rest.map(row).join("")+`</div>`+(cn.length?`<h4>חיבורים ושיתוף</h4><div class="dch">`+cn.map(row).join("")+`</div>`:"")}
